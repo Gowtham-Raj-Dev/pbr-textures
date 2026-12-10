@@ -1,0 +1,19 @@
+# PBR Textures by CodeLove (pbr-textures.codelove.in)
+> 1,080+ free seamless CC0 3D PBR materials (Albedo, Normal, Roughness, Height, AO, Metallic), Image-to-PBR generator, and .GLB/.OBJ 3D model texturer running 100% in the browser.
+
+## Key Features
+- 1,080+ seamless procedural CC0 PBR designs across 12 categories: Wood, Stone, Metal, Concrete, Fabric, Terrain, Tiles, Sci-Fi, Glass, Plaster, Plastic, Paper & Cork.
+- 9 card preview shapes (Square Tile, 3D Cube, Rounded Slab, Hexagon, Cylinder, Torus, Diamond, Arch, Sphere) and 12 live WebGL 3D meshes.
+- 3D Model PBR Texturer (/model-texturer/) — upload .GLB, .GLTF, or .OBJ 3D models, apply custom images or library PBR materials, and export textured .GLB + PBR ZIP.
+- Browser Image-to-PBR Generator (/generator/) — convert any photo to seamless Albedo, Normal, Roughness, Height & AO maps.
+- Export 512px, 1K (1024px), or 2K (2048px) in PNG, WebP, or JPG formats.
+
+## Endpoints & Pages
+- / — Full 1,080+ PBR material library & split 3D studio hero
+- /model-texturer/ — Upload 3D models (.glb/.obj) + apply image/PBR textures
+- /generator/ — Custom Image-to-PBR & Normal Map Generator
+- /studio/ — Universal 3D inspector for all 1,080+ materials (?m=<slug>)
+- /packs/ — Curated PBR starter bundles
+- /developers/ — Three.js, Blender, Unity, Unreal & JSON API docs
+- /catalog.json — Complete machine-readable JSON catalog
+- /llms-full.txt — Full AI index of all categories & featured materials
