@@ -23,7 +23,7 @@ export const OG_IMAGE = {
 } as const;
 
 /** Optional Google Analytics 4 measurement ID (paste G-XXXXXXXXXX to enable). */
-export const GA_ID: string = "";
+export const GA_ID: string = "G-QEG53Y4JEE";
 
 /** Sister 3D site in the CodeLove network. */
 export const SISTER = { name: "Free 3D Models", url: "https://models.codelove.in" } as const;
