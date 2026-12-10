@@ -6,6 +6,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { Download, Eye, Layers, Pause, Play, RotateCcw, Upload } from "lucide-react";
+import { CustomSelect, type SelectOption } from "@/components/CustomSelect";
 import { SAMPLE_GLB_MODELS, loadGlbFromUrl, parseGlbArrayBuffer, parseObjText } from "@/lib/pbr/gltfLoader";
 import type { GeneratedPbrSet, LightingPreset, MapType, PreviewShape } from "@/lib/pbr/types";
 
@@ -488,11 +489,16 @@ export function MaterialViewport3D({
   };
 
   const visibleTabs = compact ? MAP_TABS.slice(0, 4) : MAP_TABS;
+  const meshOptions: SelectOption[] = [
+    ...SHAPES.map((s) => ({ value: `shape:${s.id}`, label: s.label, group: "Geometric Shapes (12)" })),
+    ...SAMPLE_GLB_MODELS.map((m) => ({ value: `glb:${m.label}`, label: `${m.label} (.GLB)`, group: "3D .GLB Models (18)" })),
+  ];
+  const lightOptions: SelectOption[] = LIGHTS.map((l) => ({ value: l.id, label: `${l.label} Studio` }));
 
   return (
-    <div className="overflow-hidden rounded-[22px] border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
+    <div className="rounded-[22px] border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
       {/* Top inspector bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] bg-white px-4 py-2.5 text-xs text-[color:var(--fg)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[22px] border-b border-[color:var(--border)] bg-white px-3 py-2.5 text-xs text-[color:var(--fg)] sm:px-4">
         <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Viewport mode">
           {visibleTabs.map((tab) => {
             const active = viewMode === tab.id;
@@ -601,60 +607,34 @@ export function MaterialViewport3D({
 
       {/* Bottom studio controls */}
       {compact ? (
-        <div className="grid items-center gap-4 border-t border-[color:var(--border)] bg-white px-4 py-3.5 text-xs text-[color:var(--fg)] sm:grid-cols-2 lg:grid-cols-[1.2fr_0.9fr_1fr_1fr]">
-          <div className="flex items-center gap-2">
-            <label htmlFor="hero-mesh-select" className="shrink-0 font-mono text-[10.5px] uppercase tracking-wider text-[color:var(--subtle)]">
-              3D Mesh
-            </label>
-            <select
-              id="hero-mesh-select"
-              value={customModelName ? `glb:${customModelName}` : `shape:${shape}`}
-              onChange={(e) => {
-                const v = e.target.value;
-                if (v.startsWith("glb:")) {
-                  const label = v.slice(4);
-                  const found = SAMPLE_GLB_MODELS.find((m) => m.label === label);
-                  if (found) handleSampleGlb(found.file, found.label);
-                } else {
-                  clearCustomModelToBuiltin(v.slice(6) as PreviewShape);
-                }
-              }}
-              className="h-9 w-full rounded-full border border-[color:var(--border-strong)] bg-[color:var(--bg-alt)] px-3 text-[12px] font-semibold text-[color:var(--fg)]"
-            >
-              <optgroup label="Geometric Shapes (12)">
-                {SHAPES.map((s) => (
-                  <option key={s.id} value={`shape:${s.id}`}>
-                    {s.label}
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="3D .GLB Models (8)">
-                {SAMPLE_GLB_MODELS.map((m) => (
-                  <option key={m.id} value={`glb:${m.label}`}>
-                    {m.label} (.GLB)
-                  </option>
-                ))}
-              </optgroup>
-            </select>
-          </div>
+        <div className="grid items-center gap-3 rounded-b-[22px] border-t border-[color:var(--border)] bg-white px-3 py-3.5 text-xs text-[color:var(--fg)] sm:grid-cols-2 sm:gap-4 sm:px-4 lg:grid-cols-[1.25fr_0.95fr_1fr_1fr]">
+          <CustomSelect
+            size="sm"
+            placement="top"
+            prefix="Mesh:"
+            ariaLabel="Select 3D mesh or GLB model"
+            value={customModelName ? `glb:${customModelName}` : `shape:${shape}`}
+            options={meshOptions}
+            onChange={(v) => {
+              if (v.startsWith("glb:")) {
+                const label = v.slice(4);
+                const found = SAMPLE_GLB_MODELS.find((m) => m.label === label);
+                if (found) handleSampleGlb(found.file, found.label);
+              } else {
+                clearCustomModelToBuiltin(v.slice(6) as PreviewShape);
+              }
+            }}
+          />
 
-          <div className="flex items-center gap-2">
-            <label htmlFor="hero-light-select" className="shrink-0 font-mono text-[10.5px] uppercase tracking-wider text-[color:var(--subtle)]">
-              Light
-            </label>
-            <select
-              id="hero-light-select"
-              value={lighting}
-              onChange={(e) => setLighting(e.target.value as LightingPreset)}
-              className="h-9 w-full rounded-full border border-[color:var(--border-strong)] bg-[color:var(--bg-alt)] px-3 text-[12px] font-semibold text-[color:var(--fg)]"
-            >
-              {LIGHTS.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.label} Studio
-                </option>
-              ))}
-            </select>
-          </div>
+          <CustomSelect
+            size="sm"
+            placement="top"
+            prefix="Light:"
+            ariaLabel="Select studio lighting"
+            value={lighting}
+            options={lightOptions}
+            onChange={(v) => setLighting(v as LightingPreset)}
+          />
 
           <div>
             <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[color:var(--subtle)]">
@@ -689,7 +669,7 @@ export function MaterialViewport3D({
           </div>
         </div>
       ) : (
-        <div className="space-y-3 border-t border-[color:var(--border)] bg-white px-4 py-3.5 text-xs text-[color:var(--fg)]">
+        <div className="space-y-3 rounded-b-[22px] border-t border-[color:var(--border)] bg-white px-4 py-3.5 text-xs text-[color:var(--fg)]">
           <div>
             <span className="block font-mono text-[10px] uppercase tracking-wider text-[color:var(--subtle)]">
               3D Shape ({SHAPES.length}) {customModelName ? `— Active model: ${customModelName}` : ""}

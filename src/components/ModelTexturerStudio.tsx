@@ -934,18 +934,18 @@ export function ModelTexturerStudio() {
           </div>
         )}
 
-        {/* All 16 Real Categories from models.codelove.in */}
-        <div className="mt-7 flex flex-wrap gap-2">
+        {/* All 16 Real Categories from models.codelove.in (scrolls cleanly on mobile) */}
+        <div className="mt-6 flex flex-nowrap gap-2 overflow-x-auto pb-1.5 sm:mt-7 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             type="button"
             onClick={() => setModelCatFilter("All")}
-            className={`rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
               modelCatFilter === "All"
                 ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
                 : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
             }`}
           >
-            All Categories ({SAMPLE_GLB_MODELS.length})
+            All ({SAMPLE_GLB_MODELS.length})
           </button>
           {MODEL_CATEGORIES.map((c) => {
             const active = modelCatFilter === c.name;
@@ -954,7 +954,7 @@ export function ModelTexturerStudio() {
                 key={c.slug}
                 type="button"
                 onClick={() => setModelCatFilter(c.name)}
-                className={`rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
                   active
                     ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
                     : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
@@ -984,8 +984,8 @@ export function ModelTexturerStudio() {
           </div>
         )}
 
-        {/* High-detail .GLB Model Cards with real WebP 3D renders (Uniform compact height & width) */}
-        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {/* High-detail .GLB Model Cards with real WebP 3D renders (2-col on mobile, 4-col on desktop) */}
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {filteredGalleryModels.map((m) => {
             const isActive = activeModelId === m.id;
             return (
@@ -998,7 +998,7 @@ export function ModelTexturerStudio() {
                 <button
                   type="button"
                   onClick={() => handleSelectGalleryModel(m, true)}
-                  className="relative flex h-44 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-4 text-left"
+                  className="relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-3 text-left sm:h-44 sm:p-4"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -1007,30 +1007,30 @@ export function ModelTexturerStudio() {
                     loading="lazy"
                     className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
                   />
-                  <span className="absolute left-3 top-3 rounded-full border border-[color:var(--border)] bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[color:var(--muted)]">
+                  <span className="absolute left-2 top-2 rounded-full border border-[color:var(--border)] bg-white px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[color:var(--muted)] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
                     {m.category}
                   </span>
-                  <span className="absolute right-3 top-3 rounded-full bg-[color:var(--fg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                    {(m.tris / 1000).toFixed(1)}k tris
+                  <span className="absolute right-2 top-2 rounded-full bg-[color:var(--fg)] px-2 py-0.5 font-mono text-[9px] font-semibold text-white sm:right-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
+                    {(m.tris / 1000).toFixed(1)}k
                   </span>
                 </button>
 
-                <div className="flex flex-1 flex-col justify-between border-t border-[color:var(--border)] p-4">
+                <div className="flex flex-1 flex-col justify-between border-t border-[color:var(--border)] p-3 sm:p-4">
                   <div>
-                    <h3 className="truncate text-[15.5px] font-bold text-[color:var(--fg)]">{m.label}</h3>
-                    <p className="mt-1 font-mono text-[11px] text-[color:var(--subtle)]">
+                    <h3 className="truncate text-[14px] font-bold text-[color:var(--fg)] sm:text-[15.5px]">{m.label}</h3>
+                    <p className="mt-0.5 hidden font-mono text-[11px] text-[color:var(--subtle)] sm:block">
                       Click to texture .GLB
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleSelectGalleryModel(m, true)}
-                    className={`btn mt-3 h-9 w-full px-3 text-[12.5px] ${
+                    className={`btn mt-2.5 h-8 w-full px-2.5 text-[11.5px] sm:mt-3 sm:h-9 sm:px-3 sm:text-[12.5px] ${
                       isActive ? "btn-primary" : "btn-secondary"
                     }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    {isActive ? "Loaded in Studio" : "Add PBR Texture"}
+                    <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                    {isActive ? "Loaded" : "Texture"}
                   </button>
                 </div>
               </div>
@@ -1041,12 +1041,12 @@ export function ModelTexturerStudio() {
             const remLg = (4 - (filteredGalleryModels.length % 4)) % 4 || 4;
             const spanCls =
               remLg === 4
-                ? "sm:col-span-2 md:col-span-3 lg:col-span-4"
+                ? "col-span-2 md:col-span-3 lg:col-span-4"
                 : remLg === 3
-                ? "sm:col-span-1 md:col-span-2 lg:col-span-3"
+                ? "col-span-2 md:col-span-2 lg:col-span-3"
                 : remLg === 2
-                ? "sm:col-span-2 md:col-span-1 lg:col-span-2"
-                : "";
+                ? "col-span-2 md:col-span-1 lg:col-span-2"
+                : "col-span-2 sm:col-span-1";
             return (
               <ModelsCodeloveBanner
                 categoryName={activeCategoryInfo?.name}

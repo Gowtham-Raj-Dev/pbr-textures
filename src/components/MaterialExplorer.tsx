@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ChevronDown, Search, Sparkles, Upload, X } from "lucide-react";
 import { MaterialCard } from "@/components/MaterialCard";
 import { MaterialViewport3D } from "@/components/MaterialViewport3D";
+import { CustomSelect } from "@/components/CustomSelect";
 import { AdSlot } from "@/components/AdSlot";
 import { ADSENSE_SLOTS } from "@/lib/adsense";
 import { asset } from "@/lib/asset";
@@ -88,50 +89,50 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
     <div>
       {/* Clean, spacious centered Hero + Full-width Studio Showcase (Zero clutter) */}
       {!initialCategory && (
-        <section className="border-b border-[color:var(--border)] bg-white pb-14 pt-8 sm:pb-16 sm:pt-12">
+        <section className="border-b border-[color:var(--border)] bg-white pb-10 pt-6 sm:pb-16 sm:pt-12">
           <div className="wrap">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="eyebrow">CC0 1.0 · {MATERIALS.length.toLocaleString()} Materials · .GLB &amp; Image Texturer</p>
-              <h1 className="mt-5 text-[38px] font-extrabold leading-[1.04] tracking-[-0.03em] text-[color:var(--fg)] sm:text-[56px]">
+              <p className="eyebrow text-[11px] sm:text-[12.5px]">CC0 1.0 · {MATERIALS.length.toLocaleString()} Materials · .GLB &amp; Image Texturer</p>
+              <h1 className="mt-4 text-[32px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[color:var(--fg)] sm:mt-5 sm:text-[56px]">
                 Seamless 3D PBR textures &amp; model studio
               </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[17.5px]">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[15px] leading-relaxed text-[color:var(--muted)] sm:mt-4 sm:text-[17.5px]">
                 Preview {MATERIALS.length.toLocaleString()}+ tileable materials, convert any photo into PBR maps, or texture your own <strong>.GLB / .OBJ</strong> 3D models right in your browser.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <a href="#catalog" className="btn btn-primary h-12 px-7 text-[14.5px]">
+              <div className="mt-6 flex flex-col items-stretch justify-center gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <a href="#catalog" className="btn btn-primary h-11 px-6 text-[14px] sm:h-12 sm:px-7 sm:text-[14.5px]">
                   Browse {MATERIALS.length.toLocaleString()} Materials <ArrowRight className="h-4 w-4" />
                 </a>
-                <a href={asset("/model-texturer/")} className="btn btn-secondary h-12 px-6 text-[14.5px]">
+                <a href={asset("/model-texturer/")} className="btn btn-secondary h-11 px-5 text-[14px] sm:h-12 sm:px-6 sm:text-[14.5px]">
                   <Upload className="h-4 w-4" /> 3D Model Texturer
                 </a>
-                <a href={asset("/generator/")} className="btn btn-secondary h-12 px-6 text-[14.5px]">
+                <a href={asset("/generator/")} className="btn btn-secondary h-11 px-5 text-[14px] sm:h-12 sm:px-6 sm:text-[14.5px]">
                   <Sparkles className="h-4 w-4" /> Image to PBR
                 </a>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11.5px] text-[color:var(--subtle)]">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-[color:var(--subtle)] sm:mt-6 sm:gap-x-6 sm:text-[11.5px]">
                 <span>1,080+ CC0 Materials</span>
-                <span>·</span>
+                <span className="hidden sm:inline">·</span>
                 <span>9 Card Shapes</span>
-                <span>·</span>
-                <span>12 Meshes &amp; 8 .GLBs</span>
-                <span>·</span>
-                <span>512 / 1K / 2K PNG, WebP, JPG</span>
+                <span className="hidden sm:inline">·</span>
+                <span>18 .GLBs</span>
+                <span className="hidden sm:inline">·</span>
+                <span>PNG · WebP · JPG</span>
               </div>
             </div>
 
             {/* Wide, spacious, single-line controls 3D Studio Panel */}
-            <div className="panel mx-auto mt-10 max-w-5xl p-3.5 sm:p-5">
-              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3 px-1">
-                <div className="flex flex-wrap items-center gap-1.5">
+            <div className="panel mx-auto mt-8 max-w-5xl p-2.5 sm:mt-10 sm:p-5">
+              <div className="mb-3 flex items-center justify-between gap-2 px-1">
+                <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
                   {heroMaterials.map((m) => (
                     <button
                       key={m.slug}
                       type="button"
                       onClick={() => setHeroMat(m)}
-                      className={`rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold transition-all ${
+                      className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-all sm:px-3.5 sm:text-[12.5px] ${
                         heroMat.slug === m.slug
                           ? "bg-[color:var(--fg)] text-white"
                           : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
@@ -143,7 +144,7 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
                 </div>
                 <a
                   href={getMaterialHref(heroMat)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[color:var(--border-strong)] bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                  className="hidden shrink-0 items-center gap-1.5 rounded-full border border-[color:var(--border-strong)] bg-white px-4 py-1.5 text-[12.5px] font-semibold text-[color:var(--fg)] hover:bg-[color:var(--card-alt)] sm:inline-flex"
                 >
                   Open Pack <ArrowRight className="h-3.5 w-3.5" />
                 </a>
@@ -153,7 +154,7 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
                 pbr={heroPbr}
                 defaultMetalness={heroMat.metalness}
                 defaultNormalStrength={1.2}
-                heightClass="h-[340px] sm:h-[420px]"
+                heightClass="h-[270px] sm:h-[420px]"
                 exportSlug={heroMat.slug}
                 compact
               />
@@ -179,8 +180,8 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative flex-1 sm:w-64 sm:flex-initial">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+            <div className="relative col-span-2 sm:w-64">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--subtle)]" />
               <input
                 type="search"
@@ -191,7 +192,7 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
                 }}
                 placeholder="Search wood, brick, glass, aged…"
                 aria-label="Search PBR materials"
-                className="field pl-10 pr-9"
+                className="field h-[44px] pl-10 pr-9 sm:h-[46px]"
               />
               {query && (
                 <button
@@ -205,44 +206,41 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
               )}
             </div>
 
-            <select
+            <CustomSelect
+              prefix="Shape:"
+              ariaLabel="Preview card shape"
               value={cardShape}
-              onChange={(e) => setCardShape(e.target.value as "mix" | CardShape)}
-              aria-label="Preview card shape"
-              className="h-[46px] rounded-full border border-[color:var(--border-strong)] bg-white px-4 text-[13.5px] font-semibold text-[color:var(--fg)]"
-            >
-              {CARD_SHAPES.map((s) => (
-                <option key={s.id} value={s.id}>
-                  Shape: {s.label}
-                </option>
-              ))}
-            </select>
+              options={CARD_SHAPES.map((s) => ({ value: s.id, label: s.label }))}
+              onChange={(v) => setCardShape(v as "mix" | CardShape)}
+              className="sm:w-48"
+            />
 
-            <select
+            <CustomSelect
+              ariaLabel="Filter by surface type"
               value={surface}
-              onChange={(e) => {
-                setSurface(e.target.value as "all" | "metallic" | "nonmetal");
+              options={[
+                { value: "all", label: "All surfaces" },
+                { value: "nonmetal", label: "Non-metal" },
+                { value: "metallic", label: "Metallic" },
+              ]}
+              onChange={(v) => {
+                setSurface(v as "all" | "metallic" | "nonmetal");
                 setVisibleCount(PAGE_SIZE);
               }}
-              aria-label="Filter by surface type"
-              className="h-[46px] rounded-full border border-[color:var(--border-strong)] bg-white px-4 text-[13.5px] font-semibold text-[color:var(--fg)]"
-            >
-              <option value="all">All surfaces</option>
-              <option value="nonmetal">Non-metal</option>
-              <option value="metallic">Metallic</option>
-            </select>
+              className="sm:w-40"
+            />
           </div>
         </div>
 
-        {/* Quick Shape Switcher Pills */}
-        <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          <span className="label mr-1">Card format:</span>
+        {/* Quick Shape Switcher Pills (horizontal scroll on mobile, wrap on desktop) */}
+        <div className="mt-4 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <span className="label mr-1 shrink-0">Card format:</span>
           {CARD_SHAPES.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => setCardShape(s.id)}
-              className={`rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
+              className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-semibold transition-colors ${
                 cardShape === s.id
                   ? "bg-[color:var(--fg)] text-white"
                   : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
@@ -253,13 +251,17 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
           ))}
         </div>
 
-        {/* Category Pills */}
+        {/* Category Pills (horizontal scroll on mobile, wrap on desktop) */}
         {!initialCategory && (
-          <div className="mt-4 flex flex-wrap gap-2" role="navigation" aria-label="Material categories">
+          <div
+            className="mt-3 flex flex-nowrap gap-2 overflow-x-auto pb-1.5 sm:mt-4 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            role="navigation"
+            aria-label="Material categories"
+          >
             <button
               type="button"
               onClick={() => selectCategory("all")}
-              className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-all ${
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-all sm:px-4 sm:py-2 sm:text-[13px] ${
                 category === "all"
                   ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
                   : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
@@ -275,7 +277,7 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
                   key={c.slug}
                   type="button"
                   onClick={() => selectCategory(c.slug)}
-                  className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-all ${
+                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-all sm:px-4 sm:py-2 sm:text-[13px] ${
                     active
                       ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
                       : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
@@ -288,7 +290,7 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
           </div>
         )}
 
-        {/* Material Grid */}
+        {/* Material Grid (2-col on mobile for crisp density) */}
         {shown.length === 0 ? (
           <div className="mt-10 rounded-[28px] border border-dashed border-[color:var(--border-strong)] p-12 text-center">
             <p className="text-[15.5px] text-[color:var(--muted)]">No materials matched &ldquo;{query}&rdquo;.</p>
@@ -306,7 +308,7 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
           </div>
         ) : (
           <>
-            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
               {shown.map((m) => (
                 <MaterialCard key={m.slug} material={m} shapeMode={cardShape} />
               ))}

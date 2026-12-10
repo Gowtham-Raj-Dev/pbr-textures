@@ -66,10 +66,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-5 lg:grid-cols-4">
           {SAMPLE_GLB_MODELS.slice(0, 8).map((m) => (
             <a key={m.id} href={asset(`/model-texturer/?model=${m.id}`)} className="card card-lift group flex h-full flex-col overflow-hidden">
-              <div className="relative flex h-44 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-4">
+              <div className="relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-3 sm:h-44 sm:p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={asset(m.thumb)}
@@ -77,19 +77,19 @@ export default function HomePage() {
                   loading="lazy"
                   className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="absolute left-3 top-3 rounded-full border border-[color:var(--border)] bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-[color:var(--muted)]">
+                <span className="absolute left-2 top-2 rounded-full border border-[color:var(--border)] bg-white px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[color:var(--muted)] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
                   {m.category}
                 </span>
-                <span className="absolute right-3 top-3 rounded-full bg-[color:var(--fg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-                  {(m.tris / 1000).toFixed(1)}k tris
+                <span className="absolute right-2 top-2 rounded-full bg-[color:var(--fg)] px-2 py-0.5 font-mono text-[9px] font-semibold text-white sm:right-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
+                  {(m.tris / 1000).toFixed(1)}k
                 </span>
               </div>
-              <div className="flex flex-1 items-center justify-between gap-2 border-t border-[color:var(--border)] p-4">
+              <div className="flex flex-1 items-center justify-between gap-2 border-t border-[color:var(--border)] p-3 sm:p-4">
                 <div className="min-w-0">
-                  <h3 className="truncate text-[15.5px] font-bold text-[color:var(--fg)]">{m.label}</h3>
-                  <p className="mt-0.5 font-mono text-[11px] text-[color:var(--subtle)]">Click to texture .GLB</p>
+                  <h3 className="truncate text-[14px] font-bold text-[color:var(--fg)] sm:text-[15.5px]">{m.label}</h3>
+                  <p className="mt-0.5 hidden font-mono text-[11px] text-[color:var(--subtle)] sm:block">Click to texture .GLB</p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[color:var(--subtle)] transition-transform group-hover:translate-x-1 group-hover:text-[color:var(--fg)]" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 text-[color:var(--subtle)] transition-transform group-hover:translate-x-1 group-hover:text-[color:var(--fg)] sm:block" />
               </div>
             </a>
           ))}
