@@ -7,6 +7,7 @@ import { MaterialCard } from "@/components/MaterialCard";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
 import { AdSlot } from "@/components/AdSlot";
 import { ADSENSE_SLOTS } from "@/lib/adsense";
+import { asset } from "@/lib/asset";
 import { downloadPbrZip, downloadSingleMap } from "@/lib/pbr/exporter";
 import { generateProceduralPbr } from "@/lib/pbr/procedural";
 import type { ExportImageFormat, GeneratedPbrSet, MapType, MaterialSpec } from "@/lib/pbr/types";
@@ -109,9 +110,9 @@ const mat = new THREE.MeshStandardMaterial({
   return (
     <div className="wrap py-10 sm:py-12">
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11.5px] text-[color:var(--subtle)]">
-        <a href="/" className="hover:text-[color:var(--fg)]">Materials</a>
+        <a href={asset("/")} className="hover:text-[color:var(--fg)]">Materials</a>
         <span>/</span>
-        <a href={`/category/${material.category}/`} className="capitalize hover:text-[color:var(--fg)]">
+        <a href={asset(`/category/${material.category}/`)} className="capitalize hover:text-[color:var(--fg)]">
           {material.category}
         </a>
         <span>/</span>
@@ -283,7 +284,7 @@ const mat = new THREE.MeshStandardMaterial({
               <span className="eyebrow">More in {material.category}</span>
               <h2 className="mt-3 text-[28px] font-extrabold text-[color:var(--fg)]">Related Seamless Materials</h2>
             </div>
-            <a href={`/category/${material.category}/`} className="btn btn-outline h-9 px-4 text-[13px]">
+            <a href={asset(`/category/${material.category}/`)} className="btn btn-outline h-9 px-4 text-[13px]">
               View all →
             </a>
           </div>

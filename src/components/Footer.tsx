@@ -1,5 +1,6 @@
 import { ArrowUpRight, Lock, Mail, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { asset } from "@/lib/asset";
 import { CATEGORIES } from "@/lib/pbr/catalog";
 import { LANDINGS } from "@/lib/landings";
 import { NETWORK_LINKS, SITE, SISTER } from "@/lib/site";
@@ -13,7 +14,7 @@ export function Footer() {
       <div className="wrap pb-10 pt-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-8">
           <div className="max-w-sm sm:col-span-2 lg:col-span-1">
-            <a href="/" aria-label="Free PBR Textures home">
+            <a href={asset("/")} aria-label="Free PBR Textures home">
               <Logo />
             </a>
             <p className="mt-4 text-[14px] leading-relaxed text-[color:var(--muted)]">
@@ -34,7 +35,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {CATEGORIES.map((c) => (
                 <li key={c.slug}>
-                  <a href={`/category/${c.slug}/`} className={linkCls}>
+                  <a href={asset(`/category/${c.slug}/`)} className={linkCls}>
                     {c.name}
                   </a>
                 </li>
@@ -46,28 +47,28 @@ export function Footer() {
             <h3 className="label text-[color:var(--fg)]">Guides &amp; Tools</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
-                <a href="/model-texturer/" className={linkCls}>
+                <a href={asset("/model-texturer/")} className={linkCls}>
                   3D Model PBR Texturer
                 </a>
               </li>
               <li>
-                <a href="/generator/" className={linkCls}>
+                <a href={asset("/generator/")} className={linkCls}>
                   Image to PBR Generator
                 </a>
               </li>
               <li>
-                <a href="/packs/" className={linkCls}>
+                <a href={asset("/packs/")} className={linkCls}>
                   Starter Packs
                 </a>
               </li>
               <li>
-                <a href="/developers/" className={linkCls}>
+                <a href={asset("/developers/")} className={linkCls}>
                   Developers &amp; JSON API
                 </a>
               </li>
               {LANDINGS.map((l) => (
                 <li key={l.slug}>
-                  <a href={`/${l.slug}/`} className={linkCls}>
+                  <a href={asset(`/${l.slug}/`)} className={linkCls}>
                     {l.menu}
                   </a>
                 </li>
@@ -78,11 +79,11 @@ export function Footer() {
           <div>
             <h3 className="label text-[color:var(--fg)]">Info &amp; Legal</h3>
             <ul className="mt-4 space-y-2.5">
-              <li><a href="/about/" className={linkCls}>About</a></li>
-              <li><a href="/license/" className={linkCls}>CC0 License</a></li>
-              <li><a href="/privacy/" className={linkCls}>Privacy Policy</a></li>
-              <li><a href="/terms/" className={linkCls}>Terms of Use</a></li>
-              <li><a href="/contact/" className={linkCls}>Contact</a></li>
+              <li><a href={asset("/about/")} className={linkCls}>About</a></li>
+              <li><a href={asset("/license/")} className={linkCls}>CC0 License</a></li>
+              <li><a href={asset("/privacy/")} className={linkCls}>Privacy Policy</a></li>
+              <li><a href={asset("/terms/")} className={linkCls}>Terms of Use</a></li>
+              <li><a href={asset("/contact/")} className={linkCls}>Contact</a></li>
               <li>
                 <a href={`mailto:${SITE.email}`} className={linkCls}>
                   <Mail className="h-3.5 w-3.5" /> {SITE.email}
@@ -115,7 +116,7 @@ export function Footer() {
           <div className="max-w-[240px]">
             <a href={SITE.brandUrl} target="_blank" rel="noopener noreferrer" aria-label="CodeLove: codelove.in" className="block w-fit transition-opacity hover:opacity-80">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/codelove/codelove-footer-on-light.png" alt="CodeLove" width={704} height={144} loading="lazy" className="h-11 w-auto grayscale" />
+              <img src={asset("/codelove/codelove-footer-on-light.png")} alt="CodeLove" width={704} height={144} loading="lazy" className="h-11 w-auto grayscale" />
             </a>
             <p className="mt-3 text-[13px] leading-relaxed text-[color:var(--muted)]">
               CodeLove builds free web tools, 3D assets, apps and games for creators and developers.
@@ -126,9 +127,9 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-[13px] text-[color:var(--muted)] sm:flex-row">
           <p>© 2026 {SITE.brand} · Released under CC0 1.0 Public Domain.</p>
           <div className="flex items-center gap-5 font-mono text-[11.5px]">
-            <a href="/sitemap.xml" className="hover:text-[color:var(--fg)]">Sitemap</a>
-            <a href="/privacy/" className="hover:text-[color:var(--fg)]">Privacy</a>
-            <a href="/terms/" className="hover:text-[color:var(--fg)]">Terms</a>
+            <a href={asset("/sitemap.xml")} className="hover:text-[color:var(--fg)]">Sitemap</a>
+            <a href={asset("/privacy/")} className="hover:text-[color:var(--fg)]">Privacy</a>
+            <a href={asset("/terms/")} className="hover:text-[color:var(--fg)]">Terms</a>
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { MaterialCard } from "@/components/MaterialCard";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
 import { AdSlot } from "@/components/AdSlot";
 import { ADSENSE_SLOTS } from "@/lib/adsense";
+import { asset } from "@/lib/asset";
 import { CATEGORIES, getCategoryBySlug, getMaterialsByCategory } from "@/lib/pbr/catalog";
 import { pageMeta } from "@/lib/seo";
 
@@ -41,7 +42,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
       <div className="mt-7 flex flex-wrap justify-center gap-2">
         <a
-          href="/"
+          href={asset("/")}
           className="rounded-full border border-[color:var(--border)] bg-[color:var(--card-alt)] px-4 py-2 text-[13px] font-semibold text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
         >
           All Categories
@@ -49,7 +50,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         {CATEGORIES.map((c) => (
           <a
             key={c.slug}
-            href={`/category/${c.slug}/`}
+            href={asset(`/category/${c.slug}/`)}
             className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
               c.slug === cat.slug
                 ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"

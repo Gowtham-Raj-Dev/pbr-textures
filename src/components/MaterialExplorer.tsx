@@ -6,6 +6,7 @@ import { MaterialCard } from "@/components/MaterialCard";
 import { MaterialViewport3D } from "@/components/MaterialViewport3D";
 import { AdSlot } from "@/components/AdSlot";
 import { ADSENSE_SLOTS } from "@/lib/adsense";
+import { asset } from "@/lib/asset";
 import { CATEGORIES, MATERIALS, getMaterialHref } from "@/lib/pbr/catalog";
 import { generateProceduralPbr } from "@/lib/pbr/procedural";
 import type { CardShape, GeneratedPbrSet, MaterialCategorySlug, MaterialSpec } from "@/lib/pbr/types";
@@ -102,10 +103,10 @@ export function MaterialExplorer({ initialCategory }: { initialCategory?: Materi
                 <a href="#catalog" className="btn btn-primary h-12 px-7 text-[14.5px]">
                   Browse {MATERIALS.length.toLocaleString()} Materials <ArrowRight className="h-4 w-4" />
                 </a>
-                <a href="/model-texturer/" className="btn btn-secondary h-12 px-6 text-[14.5px]">
+                <a href={asset("/model-texturer/")} className="btn btn-secondary h-12 px-6 text-[14.5px]">
                   <Upload className="h-4 w-4" /> 3D Model Texturer
                 </a>
-                <a href="/generator/" className="btn btn-secondary h-12 px-6 text-[14.5px]">
+                <a href={asset("/generator/")} className="btn btn-secondary h-12 px-6 text-[14.5px]">
                   <Sparkles className="h-4 w-4" /> Image to PBR
                 </a>
               </div>

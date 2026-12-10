@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Layers } from "lucide-react";
 import { MaterialCard } from "@/components/MaterialCard";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
+import { asset } from "@/lib/asset";
 import { MATERIALS } from "@/lib/pbr/catalog";
 import { pageMeta } from "@/lib/seo";
 
@@ -62,7 +63,7 @@ export default function PacksPage() {
                   <h2 className="mt-1.5 text-[26px] font-extrabold text-[color:var(--fg)]">{pack.name}</h2>
                   <p className="mt-1 max-w-2xl text-[14.5px] text-[color:var(--muted)]">{pack.desc}</p>
                 </div>
-                <a href="/" className="btn btn-secondary h-10 px-4 text-[13px]">
+                <a href={asset("/")} className="btn btn-secondary h-10 px-4 text-[13px]">
                   Explore all 1,080+ <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronRight, Menu, Sparkles, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { asset } from "@/lib/asset";
 import { NAV_LINKS, SISTER } from "@/lib/site";
 
 export function Header() {
@@ -27,7 +28,7 @@ export function Header() {
     };
   }, [open]);
 
-  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const active = (href: string) => (href === "/" ? path === "/" || path === asset("/") : path.startsWith(href) || path.startsWith(asset(href)));
 
   return (
     <header
@@ -36,7 +37,7 @@ export function Header() {
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <a href="/" aria-label="PBR Textures home" className="shrink-0">
+        <a href={asset("/")} aria-label="PBR Textures home" className="shrink-0">
           <Logo />
         </a>
 
@@ -44,7 +45,7 @@ export function Header() {
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={asset(l.href)}
               aria-current={active(l.href) ? "page" : undefined}
               className={`rounded-full px-4 py-1.5 text-[13.5px] font-semibold transition-all duration-200 ${
                 active(l.href)
@@ -66,7 +67,7 @@ export function Header() {
           >
             models.codelove.in <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
           </a>
-          <a href="/generator/" className="btn btn-primary h-10 px-4 text-[13px]">
+          <a href={asset("/generator/")} className="btn btn-primary h-10 px-4 text-[13px]">
             <Sparkles className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Image to PBR</span>
             <span className="sm:hidden">Make PBR</span>
@@ -93,7 +94,7 @@ export function Header() {
               {NAV_LINKS.map((l) => (
                 <a
                   key={l.href}
-                  href={l.href}
+                  href={asset(l.href)}
                   aria-current={active(l.href) ? "page" : undefined}
                   className={`flex items-center justify-between rounded-[20px] border px-5 py-3.5 text-[16px] font-bold ${
                     active(l.href)

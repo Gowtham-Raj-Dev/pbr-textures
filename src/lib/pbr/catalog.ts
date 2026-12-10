@@ -1,4 +1,5 @@
 import type { CategoryInfo, MaterialCategorySlug, MaterialSpec, PatternKind } from "./types";
+import { asset } from "@/lib/asset";
 
 export const CATEGORIES: readonly CategoryInfo[] = [
   {
@@ -441,7 +442,7 @@ export const MATERIALS: readonly MaterialSpec[] = FINISH_RECIPES.flatMap((recipe
 export const FEATURED_MATERIALS: readonly MaterialSpec[] = MATERIALS.filter((m) => m.featured);
 
 export function getMaterialHref(m: MaterialSpec): string {
-  return `/material/${m.slug}/`;
+  return asset(`/material/${m.slug}/`);
 }
 
 export function getMaterialBySlug(slug: string): MaterialSpec | undefined {

@@ -4,6 +4,7 @@ import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js"
 import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { asset } from "@/lib/asset";
 
 export type ModelCategoryName =
   | "Characters"
@@ -85,11 +86,11 @@ let ktx2: KTX2Loader | null = null;
 
 function getConfiguredGltfLoader(renderer?: THREE.WebGLRenderer): GLTFLoader {
   const loader = new GLTFLoader();
-  draco ??= new DRACOLoader().setDecoderPath("/decoders/draco/");
+  draco ??= new DRACOLoader().setDecoderPath(asset("/decoders/draco/"));
   loader.setDRACOLoader(draco);
 
   if (typeof window !== "undefined") {
-    ktx2 ??= new KTX2Loader().setTranscoderPath("/decoders/basis/");
+    ktx2 ??= new KTX2Loader().setTranscoderPath(asset("/decoders/basis/"));
     if (renderer) {
       ktx2.detectSupport(renderer);
     }
@@ -106,7 +107,7 @@ export async function parseGlbArrayBuffer(buf: ArrayBuffer, renderer?: THREE.Web
 }
 
 export async function loadGlbFromUrl(url: string, renderer?: THREE.WebGLRenderer): Promise<GLTF> {
-  const res = await fetch(url);
+  const res = await fetch(asset(url));
   if (!res.ok) {
     throw new Error(`Failed to fetch model (${res.status})`);
   }

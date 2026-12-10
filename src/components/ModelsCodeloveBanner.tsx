@@ -1,4 +1,5 @@
 import { ArrowUpRight, Box, Download, Sparkles } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 interface ModelsCodeloveBannerProps {
   categoryName?: string;
@@ -60,7 +61,7 @@ export function ModelsCodeloveBanner({
         </a>
         {!compact && (
           <a
-            href="/model-texturer/"
+            href={asset("/model-texturer/")}
             className="btn btn-secondary h-10 px-4 text-[13px]"
           >
             Open 3D Model Texturer

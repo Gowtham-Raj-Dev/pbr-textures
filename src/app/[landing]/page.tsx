@@ -7,6 +7,7 @@ import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/AdSlot";
 import { ADSENSE_SLOTS } from "@/lib/adsense";
+import { asset } from "@/lib/asset";
 import { LANDINGS, getLandingBySlug } from "@/lib/landings";
 import { MATERIALS } from "@/lib/pbr/catalog";
 import { pageMeta, toolJsonLd } from "@/lib/seo";
@@ -76,7 +77,7 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
             <span className="eyebrow">Recommended Packs</span>
             <h2 className="mt-3 text-[28px] font-extrabold text-[color:var(--fg)]">Popular CC0 Materials</h2>
           </div>
-          <a href="/" className="btn btn-outline h-9 px-4 text-[13px]">
+          <a href={asset("/")} className="btn btn-outline h-9 px-4 text-[13px]">
             Browse all {MATERIALS.length} <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </div>

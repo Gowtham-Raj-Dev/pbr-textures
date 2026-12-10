@@ -35,10 +35,30 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Detect custom domain DNS vs project subpath
+        id: domain
+        run: |
+          cname=$(dig +short CNAME pbr-textures.codelove.in | tr -d '\r\n')
+          a_rec=$(dig +short A pbr-textures.codelove.in | tr -d '\r\n')
+          if [ -n "$cname" ] || [ -n "$a_rec" ]; then
+            echo "DNS active ($cname $a_rec) -> building for root /"
+            echo "base_path=" >> "$GITHUB_OUTPUT"
+            echo "keep_cname=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "DNS not added yet -> building with basePath /pbr-textures"
+            echo "base_path=/pbr-textures" >> "$GITHUB_OUTPUT"
+            echo "keep_cname=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build (static export)
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.domain.outputs.base_path }}
         run: pnpm run build
+
+      - name: Adjust CNAME when deploying to github.io subpath
+        if: steps.domain.outputs.keep_cname == 'false'
+        run: rm -f ./out/CNAME
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

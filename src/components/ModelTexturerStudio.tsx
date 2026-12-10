@@ -24,6 +24,7 @@ import {
   Upload,
 } from "lucide-react";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
+import { asset } from "@/lib/asset";
 import {
   MODEL_CATEGORIES,
   SAMPLE_GLB_MODELS,
@@ -1001,7 +1002,7 @@ export function ModelTexturerStudio() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={m.thumb}
+                    src={asset(m.thumb)}
                     alt={`${m.label} 3D model`}
                     loading="lazy"
                     className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"

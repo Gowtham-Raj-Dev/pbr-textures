@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
+import { asset } from "@/lib/asset";
 import { siteJsonLd } from "@/lib/seo";
 import { GA_ID, OG_IMAGE, SITE } from "@/lib/site";
 
@@ -29,12 +30,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: asset("/favicon.ico"), sizes: "16x16 32x32 48x48" },
+      { url: asset("/icon.svg"), type: "image/svg+xml" },
+      { url: asset("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: asset("/favicon.ico"),
+    apple: [{ url: asset("/apple-icon.png"), sizes: "180x180", type: "image/png" }],
   },
   keywords: [
     "free pbr textures",

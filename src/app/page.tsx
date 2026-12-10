@@ -1,6 +1,7 @@
 import { ArrowRight, ExternalLink, Layers, Lock, MousePointerClick, ShieldCheck, Sparkles, Upload, Zap } from "lucide-react";
 import { MaterialExplorer } from "@/components/MaterialExplorer";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
+import { asset } from "@/lib/asset";
 import { LANDINGS } from "@/lib/landings";
 import { SAMPLE_GLB_MODELS } from "@/lib/pbr/gltfLoader";
 
@@ -56,7 +57,7 @@ export default function HomePage() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <a href="/model-texturer/" className="btn btn-primary h-10 px-5 text-[13px]">
+            <a href={asset("/model-texturer/")} className="btn btn-primary h-10 px-5 text-[13px]">
               All 18 Models &amp; Upload <ArrowRight className="h-3.5 w-3.5" />
             </a>
             <a href="https://models.codelove.in" target="_blank" rel="noopener" className="btn btn-secondary h-10 px-4 text-[13px]">
@@ -67,11 +68,11 @@ export default function HomePage() {
 
         <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SAMPLE_GLB_MODELS.slice(0, 8).map((m) => (
-            <a key={m.id} href={`/model-texturer/?model=${m.id}`} className="card card-lift group flex h-full flex-col overflow-hidden">
+            <a key={m.id} href={asset(`/model-texturer/?model=${m.id}`)} className="card card-lift group flex h-full flex-col overflow-hidden">
               <div className="relative flex h-44 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={m.thumb}
+                  src={asset(m.thumb)}
                   alt={`${m.label} 3D model`}
                   loading="lazy"
                   className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
@@ -149,13 +150,13 @@ export default function HomePage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href="/generator/"
+                href={asset("/generator/")}
                 className="btn btn-primary h-12 px-6 text-[14.5px]"
               >
                 <Sparkles className="h-4 w-4" /> Open Generator
               </a>
               <a
-                href="/model-texturer/"
+                href={asset("/model-texturer/")}
                 className="btn btn-secondary h-12 px-5 text-[14px]"
               >
                 Model Texturer <ArrowRight className="h-4 w-4" />
@@ -193,7 +194,7 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LANDINGS.map((l) => (
-            <a key={l.slug} href={`/${l.slug}/`} className="card card-lift group p-6">
+            <a key={l.slug} href={asset(`/${l.slug}/`)} className="card card-lift group p-6">
               <span className="inline-block rounded-full bg-[color:var(--card-alt)] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
                 {l.eyebrow}
               </span>
