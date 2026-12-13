@@ -48,6 +48,11 @@ export function Footer() {
             <h3 className="label text-[color:var(--fg)]">Guides &amp; Tools</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
+                <a href={asset("/studio/")} className={linkCls}>
+                  3D Material Studio
+                </a>
+              </li>
+              <li>
                 <a href={asset("/model-texturer/")} className={linkCls}>
                   3D Model PBR Texturer
                 </a>
