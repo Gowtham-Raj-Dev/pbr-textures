@@ -9,6 +9,7 @@ import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { asset } from "@/lib/asset";
 import { siteJsonLd } from "@/lib/seo";
 import { GA_ID, OG_IMAGE, SITE } from "@/lib/site";
+import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
@@ -78,6 +79,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <link rel="sitemap" type="application/xml" href={`${SITE.url}/sitemap.xml`} />
         {ADSENSE_CLIENT ? <meta name="google-adsense-account" content={ADSENSE_CLIENT} /> : null}
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.ts */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body className="flex min-h-screen flex-col">
         {GA_ID ? (
