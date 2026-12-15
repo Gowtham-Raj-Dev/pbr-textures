@@ -1,7 +1,35 @@
 import { generateProceduralPbr } from "./procedural";
-import type { CardShape, MaterialSpec } from "./types";
+import type { CardShape, GeneratedPbrSet, MaterialSpec } from "./types";
 
 const thumbCache = new Map<string, string>();
+
+/** Small LRU of 128px PBR sets so a swatch + sphere thumb of the same material are generated once. */
+const pbrCache = new Map<string, GeneratedPbrSet>();
+const PBR_CACHE_MAX = 24;
+
+export function getThumbPbr(mat: MaterialSpec): GeneratedPbrSet {
+  const hit = pbrCache.get(mat.slug);
+  if (hit) {
+    pbrCache.delete(mat.slug);
+    pbrCache.set(mat.slug, hit);
+    return hit;
+  }
+  const pbr = generateProceduralPbr(mat, 128);
+  pbrCache.set(mat.slug, pbr);
+  if (pbrCache.size > PBR_CACHE_MAX) pbrCache.delete(pbrCache.keys().next().value as string);
+  return pbr;
+}
+
+const swatchCache = new Map<string, string>();
+
+/** Flat seamless albedo swatch (JPEG data URL) for tiled CSS backgrounds. */
+export function getMaterialSwatch(mat: MaterialSpec): string {
+  const hit = swatchCache.get(mat.slug);
+  if (hit) return hit;
+  const url = getThumbPbr(mat).albedo.toDataURL("image/jpeg", 0.86);
+  swatchCache.set(mat.slug, url);
+  return url;
+}
 
 const MIX_CYCLE: readonly CardShape[] = [
   "cube",
@@ -136,7 +164,7 @@ export function getMaterialThumb(mat: MaterialSpec, shape: CardShape, size = 144
   const cached = thumbCache.get(key);
   if (cached) return cached;
 
-  const pbr = generateProceduralPbr(mat, 128);
+  const pbr = getThumbPbr(mat);
   const mapSize = pbr.size;
   const albedoData = pbr.albedo.getContext("2d")!.getImageData(0, 0, mapSize, mapSize).data;
   const normalData = pbr.normal.getContext("2d")!.getImageData(0, 0, mapSize, mapSize).data;

@@ -1,11 +1,6 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { asset } from "@/lib/asset";
 import { CATEGORIES, MATERIALS } from "@/lib/pbr/catalog";
-import { generateProceduralPbr } from "@/lib/pbr/procedural";
-import { getMaterialSphereThumb } from "@/lib/pbr/thumb";
 import type { MaterialCategorySlug, MaterialSpec } from "@/lib/pbr/types";
 
 /** Hand-picked cover material per category (falls back to the first one). */
@@ -29,54 +24,16 @@ const TILES: Tile[] = CATEGORIES.map((c) => {
   return { slug: c.slug, name: c.name, shortName: c.shortName, description: c.description, count: items.length, cover };
 }).filter((t) => t.count > 0 && t.cover);
 
-type Art = { swatch: string; sphere: string };
-
-/** Big visual category cards: tiled albedo swatch + lit sphere of the cover material. */
+/**
+ * Big visual category cards: tiled albedo swatch + lit sphere of the cover material.
+ * The art is pre-rendered to static WebP files in public/art/ (cat-<slug>-swatch.webp and
+ * cat-<slug>-sphere.webp) so the cards fill in instantly instead of rendering in the browser.
+ * If COVER changes, regenerate those files from the procedural renderer.
+ */
 export function CategoryTiles() {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [art, setArt] = useState<Record<string, Art>>({});
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    let cancelled = false;
-    let timer = 0;
-
-    const renderAll = () => {
-      let i = 0;
-      const step = () => {
-        if (cancelled || i >= TILES.length) return;
-        const t = TILES[i++];
-        const pbr = generateProceduralPbr(t.cover, 128);
-        const swatch = pbr.albedo.toDataURL("image/jpeg", 0.85);
-        const sphere = getMaterialSphereThumb(t.cover, 192);
-        setArt((prev) => ({ ...prev, [t.slug]: { swatch, sphere } }));
-        timer = window.setTimeout(step, 16);
-      };
-      step();
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          renderAll();
-        }
-      },
-      { rootMargin: "400px" }
-    );
-    io.observe(el);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      io.disconnect();
-    };
-  }, []);
-
   return (
-    <div ref={rootRef} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {TILES.map((t, i) => {
-        const a = art[t.slug];
         const big = i === 0;
         const base = `rgb(${t.cover.baseColor.join(" ")})`;
         return (
@@ -92,26 +49,26 @@ export function CategoryTiles() {
               <div
                 aria-hidden
                 className="absolute inset-0 opacity-55 transition duration-500 group-hover:scale-[1.04] group-hover:opacity-70"
-                style={
-                  a
-                    ? { backgroundImage: `url(${a.swatch})`, backgroundSize: big ? "160px 160px" : "112px 112px" }
-                    : { background: `linear-gradient(135deg, ${base}, rgb(${t.cover.secondaryColor.join(" ")}))` }
-                }
+                style={{
+                  backgroundColor: base,
+                  backgroundImage: `url(${asset(`/art/cat-${t.slug}-swatch.webp`)})`,
+                  backgroundSize: big ? "160px 160px" : "112px 112px",
+                }}
               />
               <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_0%,rgb(13_13_19/0.55)_60%,rgb(13_13_19/0.92)_100%)]" />
-              {a ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={a.sphere}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                  src={asset(`/art/cat-${t.slug}-sphere.webp`)}
                   alt=""
-                  width={192}
-                  height={192}
+                  width={160}
+                  height={160}
                   loading="lazy"
+                  decoding="async"
                   className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)] transition duration-500 group-hover:scale-[1.05] ${
                     big ? "h-36 w-36 sm:h-48 sm:w-48 lg:h-56 lg:w-56" : "h-20 w-20 sm:h-28 sm:w-28"
                   }`}
                 />
-              ) : null}
+
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0d0d13] to-transparent" />
             </div>
             <div className="relative flex items-end justify-between gap-3 px-3.5 pb-4 pt-1 sm:px-5 sm:pb-5">

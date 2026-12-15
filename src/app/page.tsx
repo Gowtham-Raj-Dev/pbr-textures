@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { CategoryTiles } from "@/components/CategoryTiles";
-import { HeroStudio } from "@/components/HeroStudio";
+import { HeroBento } from "@/components/HeroBento";
 import { MaterialExplorer } from "@/components/MaterialExplorer";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -82,8 +82,9 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative">
         <div className="grid-fade pointer-events-none absolute inset-0 -z-10" />
-        <div className="wrap grid items-center gap-10 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pt-16">
-          <div className="relative z-10 min-w-0 space-y-6 sm:space-y-7">
+        {/* Wide two-part header row */}
+        <div className="wrap grid items-end gap-6 pt-8 sm:pt-12 lg:grid-cols-[1.35fr_1fr] lg:gap-14 lg:pt-16">
+          <div className="min-w-0 space-y-5 sm:space-y-6">
             <a
               href="#catalog"
               className="glass inline-flex max-w-full items-center gap-2 rounded-full py-1 pl-1 pr-3 text-[12px] text-[color:var(--muted)] transition-colors hover:text-[color:var(--fg)]"
@@ -94,10 +95,13 @@ export default function HomePage() {
               </span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </a>
-            <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.75rem]">
               Seamless 3D PBR textures <span className="text-gradient">&amp; model studio.</span>
             </h1>
-            <p className="max-w-xl text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[18px]">
+          </div>
+
+          <div className="min-w-0 space-y-6 lg:pb-2">
+            <p className="text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[17px]">
               Preview {total}+ tileable materials, convert any photo into PBR maps, or texture your own{" "}
               <strong className="font-medium text-[color:var(--fg)]">.GLB / .OBJ</strong> 3D models right in your browser.
             </p>
@@ -117,12 +121,14 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-
-          <HeroStudio />
         </div>
 
+        {/* Bento mosaic: live viewer + real swatches */}
+        <div className="wrap pt-10 sm:pt-12">
+          <HeroBento />
+        </div>
         {/* Stats strip */}
-        <div className="wrap pt-10 sm:pt-14">
+        <div className="wrap pt-3 sm:pt-4">
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--border)] sm:grid-cols-5">
             {stats.map((s, i) => (
               <div key={s.label} className={`bg-[#07070b]/90 px-5 py-4 sm:py-5 ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}>

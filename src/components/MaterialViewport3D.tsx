@@ -18,6 +18,8 @@ interface MaterialViewport3DProps {
   allowModelUpload?: boolean;
   exportSlug?: string;
   compact?: boolean;
+  /** Canvas only, with a small floating toolbar (home hero bento tile). */
+  bare?: boolean;
 }
 
 const SHAPES: { id: PreviewShape; label: string }[] = [
@@ -163,6 +165,7 @@ export function MaterialViewport3D({
   allowModelUpload = true,
   exportSlug = "textured-model",
   compact = false,
+  bare = false,
 }: MaterialViewport3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapPreviewRef = useRef<HTMLCanvasElement>(null);
@@ -494,6 +497,45 @@ export function MaterialViewport3D({
     ...SAMPLE_GLB_MODELS.map((m) => ({ value: `glb:${m.label}`, label: `${m.label} (.GLB)`, group: "3D .GLB Models (18)" })),
   ];
   const lightOptions: SelectOption[] = LIGHTS.map((l) => ({ value: l.id, label: `${l.label} Studio` }));
+
+  if (bare) {
+    const miniBtn =
+      "inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/45 text-[color:var(--fg)] backdrop-blur transition hover:bg-black/70";
+    return (
+      <div className={`relative w-full ${heightClass}`}>
+        <div ref={hostRef} className="h-full w-full" />
+        {!pbr && (
+          <div className="absolute inset-0 flex items-center justify-center font-mono text-xs text-[color:var(--muted)]">
+            Generating seamless PBR maps…
+          </div>
+        )}
+        <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+          <CustomSelect
+            size="sm"
+            placement="top"
+            prefix="Mesh:"
+            ariaLabel="Select 3D mesh"
+            value={`shape:${shape}`}
+            options={SHAPES.map((s) => ({ value: `shape:${s.id}`, label: s.label }))}
+            onChange={(v) => clearCustomModelToBuiltin(v.slice(6) as PreviewShape)}
+            className="w-[150px] [&>button]:bg-black/45 [&>button]:backdrop-blur"
+          />
+          <button
+            type="button"
+            onClick={() => setAutoRotate((v) => !v)}
+            className={miniBtn}
+            aria-label={autoRotate ? "Pause rotation" : "Resume rotation"}
+            title={autoRotate ? "Pause rotation" : "Resume rotation"}
+          >
+            {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          </button>
+          <button type="button" onClick={resetCamera} className={miniBtn} aria-label="Reset 3D camera" title="Reset 3D camera">
+            <RotateCcw className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
