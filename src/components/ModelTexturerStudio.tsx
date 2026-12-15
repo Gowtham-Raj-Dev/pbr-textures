@@ -40,10 +40,10 @@ import { downloadPbrZip } from "@/lib/pbr/exporter";
 import type { ExportImageFormat, GeneratedPbrSet, LightingPreset } from "@/lib/pbr/types";
 
 const LIGHTS: { id: LightingPreset; label: string; bg: string; keyColor: number; keyInt: number }[] = [
-  { id: "studio", label: "Light", bg: "#f4f4f5", keyColor: 0xffffff, keyInt: 2.2 },
-  { id: "sunset", label: "Warm", bg: "#faf6f0", keyColor: 0xffd7b0, keyInt: 2.4 },
-  { id: "cool", label: "Cool", bg: "#f0f4f8", keyColor: 0xe4f0ff, keyInt: 2.3 },
-  { id: "dramatic", label: "Dark", bg: "#111113", keyColor: 0xffffff, keyInt: 2.9 },
+  { id: "studio", label: "Soft", bg: "#101016", keyColor: 0xffffff, keyInt: 2.2 },
+  { id: "sunset", label: "Warm", bg: "#15110d", keyColor: 0xffd7b0, keyInt: 2.4 },
+  { id: "cool", label: "Cool", bg: "#0d1218", keyColor: 0xe4f0ff, keyInt: 2.3 },
+  { id: "dramatic", label: "Dark", bg: "#060608", keyColor: 0xffffff, keyInt: 2.9 },
 ];
 
 /** Generates clean world-space box UVs so seamless PBR maps wrap any 3D mesh cleanly without stretching. */
@@ -230,7 +230,7 @@ export function ModelTexturerStudio() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#f4f4f5");
+    scene.background = new THREE.Color("#101016");
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -579,8 +579,8 @@ export function ModelTexturerStudio() {
       <div ref={studioRef} className="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <div className="panel p-3 sm:p-4">
-            <div className="overflow-hidden rounded-[22px] border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] bg-white px-4 py-2.5 text-xs text-[color:var(--fg)]">
+            <div className="overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--border)] bg-[color:var(--card)] px-4 py-2.5 text-xs text-[color:var(--fg)]">
                 <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold">
                   <Box className="h-3.5 w-3.5" /> {modelName}
                 </span>
@@ -589,7 +589,7 @@ export function ModelTexturerStudio() {
                     type="button"
                     onClick={() => setApplyPbr((v) => !v)}
                     className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold ${
-                      applyPbr ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white" : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)]"
+                      applyPbr ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]" : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)]"
                     }`}
                   >
                     {applyPbr ? "PBR Texture On" : "Original Look"}
@@ -598,7 +598,7 @@ export function ModelTexturerStudio() {
                     type="button"
                     onClick={() => setWireframe((w) => !w)}
                     className={`rounded-full border px-3 py-1 font-mono text-[11px] ${
-                      wireframe ? "border-[color:var(--fg)] bg-[color:var(--fg)] font-semibold text-white" : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                      wireframe ? "border-[color:var(--fg)] bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]" : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                     }`}
                   >
                     Wireframe
@@ -606,7 +606,7 @@ export function ModelTexturerStudio() {
                   <button
                     type="button"
                     onClick={() => setAutoRotate((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-[color:var(--card)] px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                   >
                     {autoRotate ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                     {autoRotate ? "Spin" : "Paused"}
@@ -620,7 +620,7 @@ export function ModelTexturerStudio() {
                       refs.controls.target.set(0, 0, 0);
                       refs.controls.update();
                     }}
-                    className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-[color:var(--card)] px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                   >
                     <RotateCcw className="h-3 w-3" /> Reset
                   </button>
@@ -630,16 +630,16 @@ export function ModelTexturerStudio() {
               <div className="relative h-[400px] w-full sm:h-[470px]">
                 <div ref={hostRef} className="h-full w-full" />
                 {loadingModel && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-white/75 font-mono text-xs font-semibold text-[color:var(--fg)] backdrop-blur-sm">
+                  <div className="absolute inset-0 flex items-center justify-center bg-[color:var(--bg)]/80 font-mono text-xs font-semibold text-[color:var(--fg)] backdrop-blur-sm">
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Loading 3D .GLB model…
                   </div>
                 )}
-                <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-[color:var(--border)] bg-white/90 px-3 py-1 font-mono text-[10.5px] text-[color:var(--muted)]">
+                <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-[color:var(--border)] bg-[color:var(--bg)]/80 px-3 py-1 font-mono text-[10.5px] text-[color:var(--muted)]">
                   Drag to orbit · Scroll to zoom · Click any 3D model below to swap
                 </span>
               </div>
 
-              <div className="grid gap-4 border-t border-[color:var(--border)] bg-white px-4 py-3.5 text-xs text-[color:var(--fg)] sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid gap-4 border-t border-[color:var(--border)] bg-[color:var(--card)] px-4 py-3.5 text-xs text-[color:var(--fg)] sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <span className="block font-mono text-[10px] uppercase tracking-wider text-[color:var(--subtle)]">Lighting</span>
                   <div className="mt-1.5 flex flex-wrap gap-1">
@@ -649,7 +649,7 @@ export function ModelTexturerStudio() {
                         type="button"
                         onClick={() => setLighting(l.id)}
                         className={`rounded-full px-2.5 py-1 text-[11px] ${
-                          lighting === l.id ? "bg-[color:var(--fg)] font-semibold text-white" : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
+                          lighting === l.id ? "bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]" : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
                         }`}
                       >
                         {l.label}
@@ -663,7 +663,7 @@ export function ModelTexturerStudio() {
                     <span>UV Tiling</span>
                     <span className="font-semibold text-[color:var(--fg)]">{tiling}×{tiling}</span>
                   </div>
-                  <input type="range" min={1} max={8} step={1} value={tiling} onChange={(e) => setTiling(Number(e.target.value))} className="mt-2 w-full accent-[color:var(--fg)]" />
+                  <input type="range" min={1} max={8} step={1} value={tiling} onChange={(e) => setTiling(Number(e.target.value))} className="mt-2 w-full accent-[color:var(--accent)]" />
                 </div>
 
                 <div>
@@ -671,7 +671,7 @@ export function ModelTexturerStudio() {
                     <span>Normal</span>
                     <span className="font-semibold text-[color:var(--fg)]">{normalScale.toFixed(1)}</span>
                   </div>
-                  <input type="range" min={0} max={3.5} step={0.1} value={normalScale} onChange={(e) => setNormalScale(Number(e.target.value))} className="mt-2 w-full accent-[color:var(--fg)]" />
+                  <input type="range" min={0} max={3.5} step={0.1} value={normalScale} onChange={(e) => setNormalScale(Number(e.target.value))} className="mt-2 w-full accent-[color:var(--accent)]" />
                 </div>
 
                 <div>
@@ -679,7 +679,7 @@ export function ModelTexturerStudio() {
                     <span>Roughness</span>
                     <span className="font-semibold text-[color:var(--fg)]">{roughMult.toFixed(2)}</span>
                   </div>
-                  <input type="range" min={0.2} max={1.6} step={0.05} value={roughMult} onChange={(e) => setRoughMult(Number(e.target.value))} className="mt-2 w-full accent-[color:var(--fg)]" />
+                  <input type="range" min={0.2} max={1.6} step={0.05} value={roughMult} onChange={(e) => setRoughMult(Number(e.target.value))} className="mt-2 w-full accent-[color:var(--accent)]" />
                 </div>
               </div>
             </div>
@@ -697,9 +697,9 @@ export function ModelTexturerStudio() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") modelInputRef.current?.click();
               }}
-              className="mt-3.5 flex items-center gap-3.5 rounded-[20px] border-2 border-dashed border-[color:var(--border-strong)] bg-[color:var(--bg-alt)] p-4 transition-colors hover:border-[color:var(--fg)]"
+              className="mt-3.5 flex items-center gap-3.5 rounded-2xl border-2 border-dashed border-[color:var(--border-strong)] bg-[color:var(--bg-alt)] p-4 transition-colors hover:border-[color:var(--fg)]"
             >
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-[var(--shadow-sm)]">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[color:var(--card)] shadow-[var(--shadow-sm)]">
                 <Upload className="h-5 w-5 text-[color:var(--fg)]" />
               </span>
               <div>
@@ -726,7 +726,7 @@ export function ModelTexturerStudio() {
 
               <label className="mt-3 flex items-center justify-between rounded-xl bg-[color:var(--bg-alt)] px-3.5 py-2 text-[12.5px]">
                 <span className="font-semibold text-[color:var(--fg)]">Auto Box-UVs (Clean Seamless Wrap)</span>
-                <input type="checkbox" checked={boxUvs} onChange={(e) => setBoxUvs(e.target.checked)} className="h-4 w-4 accent-[color:var(--fg)]" />
+                <input type="checkbox" checked={boxUvs} onChange={(e) => setBoxUvs(e.target.checked)} className="h-4 w-4 accent-[color:var(--accent)]" />
               </label>
 
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -735,8 +735,8 @@ export function ModelTexturerStudio() {
                   onClick={() => setTextureMode("library")}
                   className={`rounded-full border py-2 text-[12.5px] font-semibold ${
                     textureMode === "library"
-                      ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                      : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)]"
+                      ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
+                      : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)]"
                   }`}
                 >
                   1,080+ Library
@@ -746,8 +746,8 @@ export function ModelTexturerStudio() {
                   onClick={() => imageInputRef.current?.click()}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-full border py-2 text-[12.5px] font-semibold ${
                     textureMode === "image"
-                      ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                      : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)]"
+                      ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
+                      : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)]"
                   }`}
                 >
                   <ImagePlus className="h-3.5 w-3.5" /> Upload Image
@@ -774,14 +774,14 @@ export function ModelTexturerStudio() {
                   </div>
                   <label className="flex items-center justify-between">
                     <span>Seamless Edge Blend</span>
-                    <input type="checkbox" checked={seamless} onChange={(e) => setSeamless(e.target.checked)} className="h-4 w-4 accent-[color:var(--fg)]" />
+                    <input type="checkbox" checked={seamless} onChange={(e) => setSeamless(e.target.checked)} className="h-4 w-4 accent-[color:var(--accent)]" />
                   </label>
                   <div>
                     <div className="flex justify-between font-mono text-[11px]">
                       <span>Normal Depth</span>
                       <span>{imgNormalStrength.toFixed(1)}</span>
                     </div>
-                    <input type="range" min={0.5} max={6} step={0.1} value={imgNormalStrength} onChange={(e) => setImgNormalStrength(Number(e.target.value))} className="mt-1 w-full accent-[color:var(--fg)]" />
+                    <input type="range" min={0.5} max={6} step={0.1} value={imgNormalStrength} onChange={(e) => setImgNormalStrength(Number(e.target.value))} className="mt-1 w-full accent-[color:var(--accent)]" />
                   </div>
                 </div>
               ) : (
@@ -809,7 +809,7 @@ export function ModelTexturerStudio() {
                         }}
                         className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
                           selectedSlug === m.slug && textureMode === "library"
-                            ? "bg-[color:var(--fg)] font-semibold text-white"
+                            ? "bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]"
                             : "bg-[color:var(--bg-alt)] text-[color:var(--fg)] hover:bg-[color:var(--accent-tint)]"
                         }`}
                       >
@@ -832,7 +832,7 @@ export function ModelTexturerStudio() {
                     type="button"
                     onClick={() => setExportSize(res)}
                     className={`rounded-full border py-1.5 font-mono text-[11.5px] font-semibold ${
-                      exportSize === res ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white" : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)]"
+                      exportSize === res ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]" : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)]"
                     }`}
                   >
                     {res}px
@@ -847,7 +847,7 @@ export function ModelTexturerStudio() {
                     type="button"
                     onClick={() => setFormat(f)}
                     className={`rounded-full border py-1.5 font-mono text-[11.5px] font-semibold uppercase ${
-                      format === f ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white" : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)]"
+                      format === f ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]" : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)]"
                     }`}
                   >
                     {f}
@@ -880,7 +880,7 @@ export function ModelTexturerStudio() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="eyebrow">18 Ready-to-Texture .GLBs · 16 Categories</span>
-            <h2 className="mt-3 text-[28px] font-extrabold text-[color:var(--fg)] sm:text-[38px]">
+            <h2 className="mt-3 text-[28px] font-semibold text-[color:var(--fg)] sm:text-[38px]">
               Click any 3D model to add PBR textures
             </h2>
             <p className="mt-1.5 max-w-2xl text-[15px] text-[color:var(--muted)]">
@@ -929,7 +929,7 @@ export function ModelTexturerStudio() {
             <iframe
               src={activeCategoryInfo ? activeCategoryInfo.externalUrl : "https://models.codelove.in/models/"}
               title="models.codelove.in 3D Model Library"
-              className="h-[520px] w-full rounded-[20px] border border-[color:var(--border)] bg-white"
+              className="h-[520px] w-full rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]"
             />
           </div>
         )}
@@ -941,7 +941,7 @@ export function ModelTexturerStudio() {
             onClick={() => setModelCatFilter("All")}
             className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
               modelCatFilter === "All"
-                ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
+                ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
                 : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
             }`}
           >
@@ -956,7 +956,7 @@ export function ModelTexturerStudio() {
                 onClick={() => setModelCatFilter(c.name)}
                 className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors ${
                   active
-                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
+                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
                     : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
                 }`}
               >
@@ -968,7 +968,7 @@ export function ModelTexturerStudio() {
 
         {/* Active category redirect strip */}
         {activeCategoryInfo && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[color:var(--border)] bg-[color:var(--bg-alt)] px-5 py-3.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-alt)] px-5 py-3.5">
             <div>
               <strong className="text-[14.5px] text-[color:var(--fg)]">{activeCategoryInfo.name} on models.codelove.in</strong>
               <p className="text-[13px] text-[color:var(--muted)]">{activeCategoryInfo.blurb}</p>
@@ -998,7 +998,7 @@ export function ModelTexturerStudio() {
                 <button
                   type="button"
                   onClick={() => handleSelectGalleryModel(m, true)}
-                  className="relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-3 text-left sm:h-44 sm:p-4"
+                  className="relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,#14251c_0%,#0d0d13_72%)] p-3 text-left sm:h-44 sm:p-4"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -1007,10 +1007,10 @@ export function ModelTexturerStudio() {
                     loading="lazy"
                     className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
                   />
-                  <span className="absolute left-2 top-2 rounded-full border border-[color:var(--border)] bg-white px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[color:var(--muted)] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
+                  <span className="absolute left-2 top-2 rounded-full border border-[color:var(--border)] bg-[color:var(--card)] px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[color:var(--muted)] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
                     {m.category}
                   </span>
-                  <span className="absolute right-2 top-2 rounded-full bg-[color:var(--fg)] px-2 py-0.5 font-mono text-[9px] font-semibold text-white sm:right-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
+                  <span className="absolute right-2 top-2 rounded-full bg-[color:var(--fg)] px-2 py-0.5 font-mono text-[9px] font-semibold text-[color:var(--bg)] sm:right-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
                     {(m.tris / 1000).toFixed(1)}k
                   </span>
                 </button>
@@ -1063,7 +1063,7 @@ export function ModelTexturerStudio() {
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[color:var(--border)] pb-4">
             <div>
               <span className="eyebrow">Explore Full 3D Library</span>
-              <h2 className="mt-3 text-[26px] font-extrabold text-[color:var(--fg)] sm:text-[32px]">
+              <h2 className="mt-3 text-[26px] font-semibold text-[color:var(--fg)] sm:text-[32px]">
                 All 16 Categories on models.codelove.in
               </h2>
             </div>

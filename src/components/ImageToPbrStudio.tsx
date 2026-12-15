@@ -179,13 +179,13 @@ export function ImageToPbrStudio() {
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") fileRef.current?.click();
           }}
-          className={`flex flex-col items-center justify-center rounded-[24px] border-2 border-dashed p-6 text-center transition-colors ${
+          className={`flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
             dragging
               ? "border-[color:var(--fg)] bg-[color:var(--card-alt)]"
               : "border-[color:var(--border-strong)] bg-[color:var(--bg-alt)] hover:border-[color:var(--fg)]"
           }`}
         >
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-[var(--shadow-sm)]">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[color:var(--card)] shadow-[var(--shadow-sm)]">
             <ImagePlus className="h-6 w-6 text-[color:var(--fg)]" />
           </span>
           <p className="mt-3 text-[14.5px] font-bold text-[color:var(--fg)]">Drop any photo or click to browse</p>
@@ -228,7 +228,7 @@ export function ImageToPbrStudio() {
               type="checkbox"
               checked={seamless}
               onChange={(e) => setSeamless(e.target.checked)}
-              className="h-4 w-4 accent-[color:var(--fg)]"
+              className="h-4 w-4 accent-[color:var(--accent)]"
             />
           </label>
 
@@ -238,7 +238,7 @@ export function ImageToPbrStudio() {
               type="checkbox"
               checked={invertHeight}
               onChange={(e) => setInvertHeight(e.target.checked)}
-              className="h-4 w-4 accent-[color:var(--fg)]"
+              className="h-4 w-4 accent-[color:var(--accent)]"
             />
           </label>
 
@@ -254,7 +254,7 @@ export function ImageToPbrStudio() {
               step={0.1}
               value={normalStrength}
               onChange={(e) => setNormalStrength(Number(e.target.value))}
-              className="mt-1.5 w-full accent-[color:var(--fg)]"
+              className="mt-1.5 w-full accent-[color:var(--accent)]"
             />
           </div>
 
@@ -271,7 +271,7 @@ export function ImageToPbrStudio() {
                 step={0.05}
                 value={roughnessBase}
                 onChange={(e) => setRoughnessBase(Number(e.target.value))}
-                className="mt-1.5 w-full accent-[color:var(--fg)]"
+                className="mt-1.5 w-full accent-[color:var(--accent)]"
               />
             </div>
             <div>
@@ -286,7 +286,7 @@ export function ImageToPbrStudio() {
                 step={0.05}
                 value={roughnessContrast}
                 onChange={(e) => setRoughnessContrast(Number(e.target.value))}
-                className="mt-1.5 w-full accent-[color:var(--fg)]"
+                className="mt-1.5 w-full accent-[color:var(--accent)]"
               />
             </div>
           </div>
@@ -304,7 +304,7 @@ export function ImageToPbrStudio() {
                 step={0.05}
                 value={aoIntensity}
                 onChange={(e) => setAoIntensity(Number(e.target.value))}
-                className="mt-1.5 w-full accent-[color:var(--fg)]"
+                className="mt-1.5 w-full accent-[color:var(--accent)]"
               />
             </div>
             <div>
@@ -319,7 +319,7 @@ export function ImageToPbrStudio() {
                 step={0.05}
                 value={metalness}
                 onChange={(e) => setMetalness(Number(e.target.value))}
-                className="mt-1.5 w-full accent-[color:var(--fg)]"
+                className="mt-1.5 w-full accent-[color:var(--accent)]"
               />
             </div>
           </div>
@@ -336,8 +336,8 @@ export function ImageToPbrStudio() {
                 onClick={() => setExportSize(res)}
                 className={`rounded-full border py-2 font-mono text-[12px] font-semibold transition-colors ${
                   exportSize === res
-                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                    : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
+                    : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                 }`}
               >
                 {res}px
@@ -354,8 +354,8 @@ export function ImageToPbrStudio() {
                 onClick={() => setFormat(f)}
                 className={`rounded-full border py-1.5 font-mono text-[12px] font-semibold uppercase transition-colors ${
                   format === f
-                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                    : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                    ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
+                    : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                 }`}
               >
                 {f}

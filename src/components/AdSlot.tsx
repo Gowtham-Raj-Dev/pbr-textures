@@ -24,7 +24,7 @@ export function AdSlot({ slot, format = "auto", className = "" }: { slot: string
   }
 
   return (
-    <aside aria-label="Advertisement" className={`my-6 overflow-hidden rounded-[24px] border border-[color:var(--border)] bg-[color:var(--bg-alt)] p-3 text-center ${className}`}>
+    <aside aria-label="Advertisement" className={`my-6 overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-alt)] p-3 text-center ${className}`}>
       <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-widest text-[color:var(--subtle)]">Advertisement</span>
       <ins
         className="adsbygoogle block"

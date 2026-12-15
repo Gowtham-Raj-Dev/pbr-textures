@@ -1,8 +1,26 @@
-import { ArrowRight, ExternalLink, Layers, Lock, MousePointerClick, ShieldCheck, Sparkles, Upload, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Layers,
+  Lock,
+  MousePointerClick,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Upload,
+  Zap,
+} from "lucide-react";
+import { AdSlot } from "@/components/AdSlot";
+import { CategoryTiles } from "@/components/CategoryTiles";
+import { HeroStudio } from "@/components/HeroStudio";
 import { MaterialExplorer } from "@/components/MaterialExplorer";
 import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
+import { SectionHeader } from "@/components/SectionHeader";
+import { ADSENSE_SLOTS } from "@/lib/adsense";
 import { asset } from "@/lib/asset";
 import { LANDINGS } from "@/lib/landings";
+import { CATEGORIES, MATERIALS } from "@/lib/pbr/catalog";
 import { SAMPLE_GLB_MODELS } from "@/lib/pbr/gltfLoader";
 
 const FAQS = [
@@ -42,184 +60,270 @@ const STEPS = [
   },
 ];
 
+const WHY = [
+  { icon: Layers, title: "6 Complete Maps", desc: "Albedo, Normal (+Y), Roughness, Height, AO, and Metallic in every ZIP." },
+  { icon: Zap, title: "512 / 1K / 2K Export", desc: "Lightweight 512px for WebGL or crisp 2048px PNGs for Blender & UE5." },
+  { icon: ShieldCheck, title: "100% CC0 Public Domain", desc: "Zero copyright risks. Safe for commercial games and client work." },
+  { icon: Lock, title: "Zero Uploads", desc: "Procedural synthesis and photo conversion run 100% inside your browser." },
+];
+
 export default function HomePage() {
+  const total = MATERIALS.length.toLocaleString();
+  const stats = [
+    { value: total, label: "Free PBR materials" },
+    { value: String(CATEGORIES.length), label: "Material categories" },
+    { value: "6", label: "Maps in every pack" },
+    { value: "12", label: "3D preview meshes" },
+    { value: String(SAMPLE_GLB_MODELS.length), label: "Ready .GLB models" },
+  ];
+
   return (
     <>
-      <MaterialExplorer />
+      {/* Hero */}
+      <section className="relative">
+        <div className="grid-fade pointer-events-none absolute inset-0 -z-10" />
+        <div className="wrap grid items-center gap-10 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pt-16">
+          <div className="relative z-10 min-w-0 space-y-6 sm:space-y-7">
+            <a
+              href="#catalog"
+              className="glass inline-flex max-w-full items-center gap-2 rounded-full py-1 pl-1 pr-3 text-[12px] text-[color:var(--muted)] transition-colors hover:text-[color:var(--fg)]"
+            >
+              <span className="shrink-0 rounded-full bg-[color:var(--accent-tint)] px-2 py-0.5 font-semibold text-[#a7f3d0]">CC0 · free</span>
+              <span className="truncate">
+                {total} materials · {CATEGORIES.length} categories · .GLB texturer
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+            </a>
+            <h1 className="text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[4.1rem]">
+              Seamless 3D PBR textures <span className="text-gradient">&amp; model studio.</span>
+            </h1>
+            <p className="max-w-xl text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[18px]">
+              Preview {total}+ tileable materials, convert any photo into PBR maps, or texture your own{" "}
+              <strong className="font-medium text-[color:var(--fg)]">.GLB / .OBJ</strong> 3D models right in your browser.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#catalog" className="btn btn-primary h-11 px-6 text-[14.5px]">
+                Browse {total} materials <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href={asset("/model-texturer/")} className="btn btn-secondary h-11 px-6 text-[14.5px]">
+                <Upload className="h-4 w-4" /> 3D Model Texturer
+              </a>
+            </div>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-2 text-[14px] text-[color:var(--muted)] sm:flex sm:flex-wrap">
+              {["CC0 1.0 license", "6 PBR maps", "PNG · WebP · JPG", "No sign-up"].map((t) => (
+                <li key={t} className="flex items-center gap-1.5">
+                  <Check className="h-4 w-4 shrink-0 text-[color:var(--accent)]" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      {/* Real 3D Models Showcase (Click any .GLB to texture it) */}
-      <section className="wrap py-12 sm:py-16">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[color:var(--border)] pb-5">
-          <div>
-            <span className="eyebrow">Real .GLB 3D Models · Click to Add Textures</span>
-            <h2 className="mt-3 text-[30px] font-extrabold leading-[1.08] text-[color:var(--fg)] sm:text-[40px]">
-              Texture Real 3D Models in Browser
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            <a href={asset("/model-texturer/")} className="btn btn-primary h-10 px-5 text-[13px]">
-              All 18 Models &amp; Upload <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-            <a href="https://models.codelove.in" target="_blank" rel="noopener" className="btn btn-secondary h-10 px-4 text-[13px]">
-              More on models.codelove.in <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
+          <HeroStudio />
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-5 lg:grid-cols-4">
+        {/* Stats strip */}
+        <div className="wrap pt-10 sm:pt-14">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--border)] sm:grid-cols-5">
+            {stats.map((s, i) => (
+              <div key={s.label} className={`bg-[#07070b]/90 px-5 py-4 sm:py-5 ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}>
+                <dt className="text-[12px] text-[color:var(--subtle)]">{s.label}</dt>
+                <dd className="mt-1 font-display text-[26px] font-semibold tabular-nums tracking-tight sm:text-[30px]">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="wrap section">
+        <SectionHeader
+          eyebrow="Categories"
+          title="Every surface, one click away."
+          description="Wood, stone, metal, fabric, sci-fi panels and more. Each category opens its full set of seamless CC0 materials."
+          action={
+            <a href="#catalog" className="btn btn-ghost">
+              All materials <ArrowRight className="h-4 w-4" />
+            </a>
+          }
+        />
+        <CategoryTiles />
+      </section>
+
+      {/* Why */}
+      <section className="wrap section">
+        <SectionHeader
+          eyebrow="Why these textures"
+          title="Built for games, ArchViz and the web."
+          description="Every material ships as a complete, seamless PBR set that drops straight into Blender, Unity, Unreal and Three.js."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY.map((item) => (
+            <div key={item.title} className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/60 p-6">
+              <span className="tile-icon">
+                <item.icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-5 font-sans text-[16px] font-medium tracking-normal text-[color:var(--fg)]">{item.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-[color:var(--muted)]">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="wrap">
+        <AdSlot slot={ADSENSE_SLOTS.topBanner} format="horizontal" />
+      </div>
+
+      {/* Library */}
+      <MaterialExplorer />
+
+      {/* How it works */}
+      <section className="wrap section">
+        <SectionHeader eyebrow="How it works" title="Three steps. No sign-up." />
+        <ol className="grid gap-4 md:grid-cols-3">
+          {STEPS.map((s, i) => (
+            <li key={s.t} className="relative rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/60 p-6 sm:p-7">
+              <div className="flex items-center justify-between">
+                <span className="tile-icon">
+                  <s.icon className="h-5 w-5" />
+                </span>
+                <span className="font-mono text-[12px] text-[color:var(--subtle)]">Step {i + 1}</span>
+              </div>
+              <h3 className="mt-6 text-[19px] font-semibold text-[color:var(--fg)]">{s.t}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-[color:var(--muted)]">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Real 3D models (click any .GLB to texture it) */}
+      <section className="wrap section">
+        <SectionHeader
+          eyebrow="Real .GLB 3D models · Click to add textures"
+          title="Texture Real 3D Models in Browser"
+          description="Pick a ready model, wrap it in any material or photo, and export a textured .GLB."
+          action={
+            <a href={asset("/model-texturer/")} className="btn btn-ghost">
+              All {SAMPLE_GLB_MODELS.length} models &amp; upload <ArrowRight className="h-4 w-4" />
+            </a>
+          }
+        />
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {SAMPLE_GLB_MODELS.slice(0, 8).map((m) => (
-            <a key={m.id} href={asset(`/model-texturer/?model=${m.id}`)} className="card card-lift group flex h-full flex-col overflow-hidden">
-              <div className="relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle,#ffffff_0%,#ebebf0_100%)] p-3 sm:h-44 sm:p-4">
+            <a
+              key={m.id}
+              href={asset(`/model-texturer/?model=${m.id}`)}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)] transition duration-300 hover:-translate-y-0.5 hover:border-[color:var(--border-strong)]"
+            >
+              <div className="relative flex h-36 items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,#14251c_0%,#0d0d13_72%)] px-4 pb-3 pt-9 sm:h-48 sm:pt-10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={asset(m.thumb)}
                   alt={`${m.label} 3D model`}
                   loading="lazy"
-                  className="max-h-full max-w-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <span className="absolute left-2 top-2 rounded-full border border-[color:var(--border)] bg-white px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[color:var(--muted)] sm:left-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
+                <span className="absolute left-2.5 top-2.5 rounded-full border border-[color:var(--border)] bg-black/40 px-2 py-0.5 font-mono text-[9.5px] uppercase text-[color:var(--muted)] sm:left-3 sm:top-3 sm:text-[10px]">
                   {m.category}
                 </span>
-                <span className="absolute right-2 top-2 rounded-full bg-[color:var(--fg)] px-2 py-0.5 font-mono text-[9px] font-semibold text-white sm:right-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
-                  {(m.tris / 1000).toFixed(1)}k
+                <span className="absolute right-2.5 top-2.5 rounded-full border border-[color:var(--border)] bg-black/40 px-2 py-0.5 font-mono text-[9.5px] text-[color:var(--muted)] sm:right-3 sm:top-3 sm:text-[10px]">
+                  {(m.tris / 1000).toFixed(1)}k tris
                 </span>
               </div>
-              <div className="flex flex-1 items-center justify-between gap-2 border-t border-[color:var(--border)] p-3 sm:p-4">
+              <div className="flex items-center justify-between gap-2 border-t border-[color:var(--border)] px-3.5 py-3 sm:px-4">
                 <div className="min-w-0">
-                  <h3 className="truncate text-[14px] font-bold text-[color:var(--fg)] sm:text-[15.5px]">{m.label}</h3>
-                  <p className="mt-0.5 hidden font-mono text-[11px] text-[color:var(--subtle)] sm:block">Click to texture .GLB</p>
+                  <h3 className="truncate font-sans text-[14px] font-medium tracking-normal text-[color:var(--fg)]">{m.label}</h3>
+                  <p className="mt-0.5 hidden text-[12px] text-[color:var(--subtle)] sm:block">Click to texture .GLB</p>
                 </div>
-                <ArrowRight className="hidden h-4 w-4 shrink-0 text-[color:var(--subtle)] transition-transform group-hover:translate-x-1 group-hover:text-[color:var(--fg)] sm:block" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[color:var(--subtle)] transition group-hover:translate-x-0.5 group-hover:text-[color:var(--fg)]" />
               </div>
             </a>
           ))}
         </div>
 
-        <ModelsCodeloveBanner className="mt-8" />
+        <ModelsCodeloveBanner className="mt-6" />
       </section>
 
-      {/* Three steps bento tiles — audiotranslator style in crisp B&W */}
-      <section className="wrap py-16 sm:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">How it works</p>
-          <h2 className="mt-4 text-[30px] font-extrabold leading-[1.1] text-[color:var(--fg)] sm:text-[44px]">
-            Three steps. No sign-up.
-          </h2>
-        </div>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-3 md:gap-6">
-          {STEPS.map((s, i) => (
-            <div key={s.t} className="relative">
-              <div className="tile h-full bg-[color:var(--card-alt)] p-7 sm:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-white px-3.5 py-1.5 text-[12.5px] font-bold text-[color:var(--fg)] shadow-[var(--shadow-sm)]">
-                    Step {i + 1}
-                  </span>
-                  <span className="tile-icon h-14 w-14 bg-white shadow-[var(--shadow-md)]">
-                    <s.icon className="h-6 w-6" />
-                  </span>
-                </div>
-                <h3 className="mt-8 text-[22px] font-bold text-[color:var(--fg)]">{s.t}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--muted)]">{s.d}</p>
+      {/* Image-to-PBR spotlight */}
+      <section className="wrap section">
+        <div className="relative isolate overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/70 p-7 sm:p-12">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background:
+                "radial-gradient(45% 80% at 100% 0%, rgb(163 230 53 / 0.14), transparent 70%), radial-gradient(40% 70% at 0% 100%, rgb(52 211 153 / 0.12), transparent 70%)",
+            }}
+          />
+          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <p className="eyebrow">
+                <Sparkles className="h-3.5 w-3.5" /> Image-to-PBR Studio
+              </p>
+              <h2 className="mt-4 text-[30px] font-semibold leading-[1.1] sm:text-[40px]">
+                Turn any photo into a <span className="text-gradient">seamless 3D material.</span>
+              </h2>
+              <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[color:var(--muted)]">
+                Drop a camera photo of brick, wood, fabric, or stone. Your browser blends seamless edges, computes a Sobel Normal map, Roughness, and AO locally — nothing is ever uploaded.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a href={asset("/generator/")} className="btn btn-primary h-11 px-6 text-[14.5px]">
+                  <Sparkles className="h-4 w-4" /> Open Generator
+                </a>
+                <a href={asset("/model-texturer/")} className="btn btn-secondary h-11 px-6 text-[14.5px]">
+                  Model Texturer <ArrowRight className="h-4 w-4" />
+                </a>
               </div>
-              {i < STEPS.length - 1 ? (
-                <span
-                  aria-hidden
-                  className="absolute -right-[26px] top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[color:var(--border)] bg-white text-[color:var(--fg)] shadow-[var(--shadow-md)] md:flex"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              ) : null}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Bento Feature Showcase with dark spotlight card */}
-      <section className="wrap py-6 sm:py-10">
-        <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-          <div className="tile bg-[color:var(--card-alt)] p-8 sm:p-10">
-            <span className="eyebrow">
-              <Sparkles className="h-3.5 w-3.5" /> Image-to-PBR Studio
-            </span>
-            <h2 className="mt-5 text-[32px] font-extrabold leading-[1.08] text-[color:var(--fg)] sm:text-[42px]">
-              Turn any photo into a seamless 3D material.
-            </h2>
-            <p className="mt-3.5 max-w-lg text-[15.5px] leading-relaxed text-[color:var(--muted)]">
-              Drop a camera photo of brick, wood, fabric, or stone. Your browser blends seamless edges, computes a Sobel Normal map, Roughness, and AO locally — nothing is ever uploaded.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={asset("/generator/")}
-                className="btn btn-primary h-12 px-6 text-[14.5px]"
-              >
-                <Sparkles className="h-4 w-4" /> Open Generator
-              </a>
-              <a
-                href={asset("/model-texturer/")}
-                className="btn btn-secondary h-12 px-5 text-[14px]"
-              >
-                Model Texturer <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              { icon: Layers, title: "6 Complete Maps", desc: "Albedo, Normal (+Y), Roughness, Height, AO, and Metallic in every ZIP." },
-              { icon: Zap, title: "512 / 1K / 2K Export", desc: "Lightweight 512px for WebGL or crisp 2048px PNGs for Blender & UE5." },
-              { icon: ShieldCheck, title: "100% CC0 Public Domain", desc: "Zero copyright risks. Safe for commercial games and client work." },
-              { icon: Lock, title: "Zero Uploads", desc: "Procedural synthesis and photo conversion run 100% inside your browser." },
-            ].map((item) => (
-              <div key={item.title} className="tile p-6">
-                <span className="tile-icon">
-                  <item.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-5 text-[17px] font-bold text-[color:var(--fg)]">{item.title}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[color:var(--muted)]">{item.desc}</p>
-              </div>
-            ))}
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {["Albedo", "Normal (+Y)", "Roughness", "Height", "AO", "Metallic"].map((map) => (
+                <li key={map} className="rounded-xl border border-[color:var(--border)] bg-black/25 px-4 py-3.5">
+                  <span className="block font-mono text-[10.5px] uppercase tracking-wider text-[color:var(--subtle)]">Map</span>
+                  <span className="mt-1 block text-[14px] font-medium text-[color:var(--fg)]">{map}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Engine Guides */}
-      <section className="wrap py-14 sm:py-16">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Engine Workflows</p>
-          <h2 className="mt-4 text-[30px] font-extrabold leading-[1.1] text-[color:var(--fg)] sm:text-[42px]">
-            Ready for your 3D pipeline
-          </h2>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Engine guides */}
+      <section className="wrap section">
+        <SectionHeader
+          eyebrow="Engine workflows"
+          title="Ready for your 3D pipeline"
+          description="Step-by-step guides for the tools you already use."
+        />
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {LANDINGS.map((l) => (
-            <a key={l.slug} href={asset(`/${l.slug}/`)} className="card card-lift group p-6">
-              <span className="inline-block rounded-full bg-[color:var(--card-alt)] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[color:var(--muted)]">
-                {l.eyebrow}
-              </span>
-              <h3 className="mt-4 text-[19px] font-bold text-[color:var(--fg)]">{l.menu}</h3>
+            <a
+              key={l.slug}
+              href={asset(`/${l.slug}/`)}
+              className="group rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/60 p-6 transition hover:border-[color:var(--border-strong)]"
+            >
+              <span className="font-mono text-[10.5px] uppercase tracking-wider text-[color:var(--accent)]">{l.eyebrow}</span>
+              <h3 className="mt-3 flex items-center justify-between gap-2 font-sans text-[17px] font-medium tracking-normal text-[color:var(--fg)]">
+                {l.menu}
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[color:var(--subtle)] transition group-hover:text-[color:var(--fg)]" />
+              </h3>
               <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-[color:var(--muted)]">{l.description}</p>
             </a>
           ))}
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="wrap pb-10 pt-4">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Frequently Asked</p>
-          <h2 className="mt-4 text-[30px] font-extrabold leading-[1.1] text-[color:var(--fg)] sm:text-[42px]">
-            PBR Texture Questions
-          </h2>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {FAQS.map((f) => (
-            <div key={f.q} className="card p-6">
-              <h3 className="text-[17px] font-bold text-[color:var(--fg)]">{f.q}</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-[color:var(--muted)]">{f.a}</p>
-            </div>
+      {/* FAQ */}
+      <section className="wrap section">
+        <SectionHeader eyebrow="Frequently asked" title="PBR Texture Questions" />
+        <div className="divide-y divide-[color:var(--border)] rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/60">
+          {FAQS.map((f, i) => (
+            <details key={f.q} className="group px-5 py-4 sm:px-6" open={i === 0}>
+              <summary className="flex list-none items-center justify-between gap-4 text-[16px] font-medium text-[color:var(--fg)] [&::-webkit-details-marker]:hidden">
+                <h3 className="font-sans text-[16px] font-medium tracking-normal">{f.q}</h3>
+                <Plus className="h-4 w-4 shrink-0 text-[color:var(--subtle)] transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-[color:var(--muted)]">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>

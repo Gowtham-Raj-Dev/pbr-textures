@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export function NotFoundRedirect({ accent = "#10b981" }: { accent?: string }) {
+export function NotFoundRedirect({ accent = "#34d399" }: { accent?: string }) {
   const router = useRouter();
   const [left, setLeft] = useState(3);
 
@@ -31,7 +31,7 @@ export function NotFoundRedirect({ accent = "#10b981" }: { accent?: string }) {
           padding: "10px 22px",
           borderRadius: 9999,
           backgroundColor: accent,
-          color: "#ffffff",
+          color: "#07070b",
           fontSize: 14,
           fontWeight: 600,
           textDecoration: "none",

@@ -21,14 +21,14 @@ export default function ModelTexturerPage() {
     <div className="wrap py-10 sm:py-14">
       <JsonLd data={toolJsonLd({ name: TITLE, description: DESCRIPTION, path: "/model-texturer/" })} />
 
-      <div className="mx-auto mb-10 max-w-3xl text-center">
-        <span className="eyebrow">18 Ready .GLBs · 16 Categories · Upload &amp; Export .GLB</span>
-        <h1 className="mt-4 text-[34px] font-extrabold leading-[1.06] text-[color:var(--fg)] sm:text-[50px]">
-          3D Models &amp; PBR Texturer
+      <div className="mb-10 max-w-3xl space-y-3">
+        <p className="eyebrow">18 Ready .GLBs · 16 Categories · Upload &amp; Export .GLB</p>
+        <h1 className="text-[34px] font-semibold leading-[1.06] text-[color:var(--fg)] sm:text-[52px]">
+          3D Models &amp; <span className="text-gradient">PBR Texturer</span>
         </h1>
-        <p className="mx-auto mt-3.5 max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)]">
+        <p className="max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[17px]">
           Click any 3D model below (or download thousands more from{" "}
-          <a href="https://models.codelove.in" target="_blank" rel="noopener" className="font-semibold text-[color:var(--fg)] underline">
+          <a href="https://models.codelove.in" target="_blank" rel="noopener" className="font-medium text-[color:var(--fg)] underline decoration-[color:var(--accent-line)] underline-offset-2">
             models.codelove.in
           </a>{" "}
           and upload the <code>.glb</code>), wrap it in any photo or 1,080+ PBR materials, and download your textured 3D model.

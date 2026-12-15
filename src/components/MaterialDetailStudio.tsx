@@ -145,8 +145,8 @@ const mat = new THREE.MeshStandardMaterial({
         {/* Download & Specs Sidebar */}
         <aside className="space-y-5">
           <div className="panel p-6 sm:p-7">
-            <span className="eyebrow capitalize">{material.category} · Seamless PBR</span>
-            <h1 className="mt-4 text-[32px] font-extrabold leading-[1.08] text-[color:var(--fg)]">{material.name}</h1>
+            <span className="eyebrow">{material.category} · Seamless PBR</span>
+            <h1 className="mt-3 text-[32px] font-semibold leading-[1.08] text-[color:var(--fg)] sm:text-[38px]">{material.name}</h1>
             <p className="mt-2.5 text-[14.5px] text-[color:var(--muted)]">{material.summary}</p>
 
             {/* Resolution picker */}
@@ -160,8 +160,8 @@ const mat = new THREE.MeshStandardMaterial({
                     onClick={() => setExportSize(res)}
                     className={`rounded-full border py-2 font-mono text-[12px] font-semibold transition-colors ${
                       exportSize === res
-                        ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                        : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                        ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
+                        : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                     }`}
                   >
                     {res === 512 ? "512 px" : res === 1024 ? "1K (1024)" : "2K (2048)"}
@@ -181,8 +181,8 @@ const mat = new THREE.MeshStandardMaterial({
                     onClick={() => setFormat(f.id)}
                     className={`rounded-full border py-1.5 font-mono text-[12px] font-semibold transition-colors ${
                       format === f.id
-                        ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                        : "border-[color:var(--border-strong)] bg-white text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                        ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-[color:var(--bg)]"
+                        : "border-[color:var(--border-strong)] bg-[color:var(--card)] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                     }`}
                   >
                     {f.label}
@@ -204,7 +204,7 @@ const mat = new THREE.MeshStandardMaterial({
             </button>
 
             <div className="mt-3.5 flex items-center gap-2 text-[12.5px] text-[color:var(--muted)]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[color:var(--fg)]" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[color:var(--accent)]" />
               <span>CC0 1.0 Public Domain · Free for commercial use</span>
             </div>
 
@@ -260,10 +260,10 @@ const mat = new THREE.MeshStandardMaterial({
       </div>
 
       {/* Developer snippet */}
-      <section className="card mt-10 bg-[color:var(--bg-alt)] p-6 sm:p-8">
+      <section className="card mt-10 p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="eyebrow">Quick Integration</span>
+            <p className="eyebrow">Quick Integration</p>
             <h2 className="mt-3 text-[24px] font-bold text-[color:var(--fg)]">Use in Three.js, Blender, or Unity</h2>
           </div>
           <button type="button" onClick={copySnippet} className="btn btn-secondary h-10 px-4 text-[13px]">
@@ -271,24 +271,24 @@ const mat = new THREE.MeshStandardMaterial({
             {copied ? "Copied snippet" : "Copy Three.js code"}
           </button>
         </div>
-        <pre className="mt-4 overflow-x-auto rounded-[20px] bg-[#09090b] p-5 font-mono text-[12px] leading-relaxed text-white/90">
+        <pre className="mt-4 overflow-x-auto rounded-2xl border border-[color:var(--border)] bg-[#050507] p-5 font-mono text-[12px] leading-relaxed text-white/90">
           <code>{threeSnippet}</code>
         </pre>
       </section>
 
       {/* Related Materials */}
       {related.length > 0 && (
-        <section className="mt-14">
-          <div className="flex items-end justify-between border-b border-[color:var(--border)] pb-4">
+        <section className="section">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="eyebrow">More in {material.category}</span>
-              <h2 className="mt-3 text-[28px] font-extrabold text-[color:var(--fg)]">Related Seamless Materials</h2>
+              <p className="eyebrow">More in {material.category}</p>
+              <h2 className="mt-3 text-[28px] font-semibold text-[color:var(--fg)] sm:text-[34px]">Related Seamless Materials</h2>
             </div>
             <a href={asset(`/category/${material.category}/`)} className="btn btn-outline h-9 px-4 text-[13px]">
               View all →
             </a>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {related.map((m) => (
               <MaterialCard key={m.slug} material={m} />
             ))}

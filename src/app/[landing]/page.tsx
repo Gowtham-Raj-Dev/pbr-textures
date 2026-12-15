@@ -41,12 +41,10 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
     <div className="wrap py-10 sm:py-14">
       <JsonLd data={toolJsonLd({ name: spec.title, description: spec.description, path: `/${spec.slug}/` })} />
 
-      <div className="mx-auto max-w-3xl text-center">
-        <span className="eyebrow">{spec.eyebrow}</span>
-        <h1 className="mt-4 text-[34px] font-extrabold leading-[1.06] text-[color:var(--fg)] sm:text-[50px]">
-          {spec.title}
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)]">{spec.intro}</p>
+      <div className="max-w-3xl space-y-3">
+        <p className="eyebrow">{spec.eyebrow}</p>
+        <h1 className="text-[34px] font-semibold leading-[1.06] text-[color:var(--fg)] sm:text-[52px]">{spec.title}</h1>
+        <p className="max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[17px]">{spec.intro}</p>
       </div>
 
       {spec.showGenerator ? (
@@ -60,11 +58,9 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
       <section className="mt-12">
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           {spec.steps.map((s, idx) => (
-            <div key={s.title} className="tile bg-[color:var(--card-alt)] p-7">
-              <span className="rounded-full bg-white px-3.5 py-1.5 text-[12px] font-bold text-[color:var(--fg)] shadow-[var(--shadow-sm)]">
-                Step {idx + 1}
-              </span>
-              <h2 className="mt-6 text-[20px] font-bold text-[color:var(--fg)]">{s.title}</h2>
+            <div key={s.title} className="tile p-6 sm:p-7">
+              <span className="font-mono text-[12px] text-[color:var(--accent)]">Step {idx + 1}</span>
+              <h2 className="mt-4 text-[20px] font-semibold text-[color:var(--fg)]">{s.title}</h2>
               <p className="mt-2 text-[14.5px] leading-relaxed text-[color:var(--muted)]">{s.detail}</p>
             </div>
           ))}
@@ -72,16 +68,16 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
       </section>
 
       <section className="mt-14">
-        <div className="flex items-end justify-between border-b border-[color:var(--border)] pb-4">
-          <div>
-            <span className="eyebrow">Recommended Packs</span>
-            <h2 className="mt-3 text-[28px] font-extrabold text-[color:var(--fg)]">Popular CC0 Materials</h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-3">
+            <p className="eyebrow">Recommended Packs</p>
+            <h2 className="text-[28px] font-semibold text-[color:var(--fg)] sm:text-[34px]">Popular CC0 Materials</h2>
           </div>
-          <a href={asset("/")} className="btn btn-outline h-9 px-4 text-[13px]">
-            Browse all {MATERIALS.length} <ArrowRight className="h-3.5 w-3.5" />
+          <a href={asset("/")} className="btn btn-ghost">
+            Browse all {MATERIALS.length.toLocaleString()} <ArrowRight className="h-4 w-4" />
           </a>
         </div>
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {featured.map((m) => (
             <MaterialCard key={m.slug} material={m} />
           ))}
@@ -89,11 +85,11 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
       </section>
 
       <section className="mt-14">
-        <span className="eyebrow">FAQ</span>
+        <p className="eyebrow">FAQ</p>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {spec.faqs.map((f) => (
             <div key={f.q} className="card p-6">
-              <h3 className="text-[16.5px] font-bold text-[color:var(--fg)]">{f.q}</h3>
+              <h3 className="font-sans text-[16px] font-medium tracking-normal text-[color:var(--fg)]">{f.q}</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-[color:var(--muted)]">{f.a}</p>
             </div>
           ))}

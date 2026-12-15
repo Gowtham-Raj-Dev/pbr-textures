@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Inter_Tight, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import AdSenseScript from "@/components/AdSenseScript";
 import { Header } from "@/components/Header";
@@ -11,7 +12,11 @@ import { siteJsonLd } from "@/lib/seo";
 import { GA_ID, OG_IMAGE, SITE } from "@/lib/site";
 import { ADMAVEN_SCRIPT } from "@/lib/admaven";
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
+const body = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono", display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#07070b", colorScheme: "dark" };
 
 const TITLE = "PBR Textures: 1,080+ Free CC0 3D Materials & Model Texturer";
 
@@ -69,14 +74,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600;700&display=swap"
-        />
         <link rel="sitemap" type="application/xml" href={`${SITE.url}/sitemap.xml`} />
         {ADSENSE_CLIENT ? <meta name="google-adsense-account" content={ADSENSE_CLIENT} /> : null}
         {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.ts */}
@@ -96,7 +95,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <JsonLd data={siteJsonLd()} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[color:var(--fg)] focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[color:var(--fg)] focus:px-4 focus:py-2 focus:text-[color:var(--bg)]"
         >
           Skip to content
         </a>

@@ -11,7 +11,7 @@ const arrow = <ArrowUpRight className="h-3.5 w-3.5 opacity-40 transition-all gro
 
 export function Footer() {
   return (
-    <footer className="relative z-10 mt-16 w-full border-t border-[color:var(--border)] bg-[color:var(--bg-alt)]">
+    <footer className="relative z-10 mt-24 w-full border-t border-[color:var(--border)] bg-[#0d0d13]/40 sm:mt-32">
       <div className="wrap pb-10 pt-14">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-8">
           <div className="col-span-2 max-w-sm lg:col-span-1">
@@ -23,16 +23,16 @@ export function Footer() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <span className="chip">
-                <ShieldCheck className="h-3.5 w-3.5 text-[color:var(--fg)]" /> CC0 Public Domain
+                <ShieldCheck className="h-3.5 w-3.5 text-[color:var(--accent)]" /> CC0 Public Domain
               </span>
               <span className="chip">
-                <Lock className="h-3.5 w-3.5 text-[color:var(--fg)]" /> Zero uploads
+                <Lock className="h-3.5 w-3.5 text-[color:var(--accent)]" /> Zero uploads
               </span>
             </div>
           </div>
 
           <div>
-            <h3 className="label text-[color:var(--fg)]">Categories</h3>
+            <h3 className="label">Categories</h3>
             <ul className="mt-4 space-y-2.5">
               {CATEGORIES.map((c) => (
                 <li key={c.slug}>
@@ -45,7 +45,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="label text-[color:var(--fg)]">Guides &amp; Tools</h3>
+            <h3 className="label">Guides &amp; Tools</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a href={asset("/studio/")} className={linkCls}>
@@ -83,7 +83,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="label text-[color:var(--fg)]">Info &amp; Legal</h3>
+            <h3 className="label">Info &amp; Legal</h3>
             <ul className="mt-4 space-y-2.5">
               <li><a href={asset("/about/")} className={linkCls}>About</a></li>
               <li><a href={asset("/license/")} className={linkCls}>CC0 License</a></li>
@@ -105,20 +105,20 @@ export function Footer() {
         </div>
 
         {/* CodeLove network (admin t.js hides the sites switched off in admin) */}
-        <nav aria-label="CodeLove network" data-cl-network-footer className="mt-12 rounded-[28px] border border-[color:var(--border)] bg-white p-6 sm:p-8">
+        <nav aria-label="CodeLove network" data-cl-network-footer className="mt-12 rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/70 p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
               <a href={SITE.brandUrl} data-cl-keep target="_blank" rel="noopener noreferrer" aria-label="CodeLove: codelove.in" className="shrink-0 transition-opacity hover:opacity-80">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset("/codelove/codelove-footer-on-light.png")} alt="CodeLove" width={704} height={144} loading="lazy" className="h-9 w-auto" />
+                <img src={asset("/codelove/codelove-footer-on-dark.png")} alt="CodeLove" width={704} height={144} loading="lazy" className="h-9 w-auto" />
               </a>
               <div className="hidden h-9 w-px bg-[color:var(--border)] sm:block" aria-hidden="true" />
               <div>
-                <h3 className="label text-[color:var(--fg)]">CodeLove network</h3>
+                <h3 className="label">CodeLove network</h3>
                 <p className="mt-1 text-[13px] text-[color:var(--muted)]">{NETWORK_COUNT} free sites for creators &amp; developers</p>
               </div>
             </div>
-            <a href={SITE.brandUrl} data-cl-keep target="_blank" rel="noopener noreferrer" className="group inline-flex w-fit items-center gap-1.5 rounded-full bg-[color:var(--fg)] px-4 py-2 text-[13px] font-medium text-white transition-opacity hover:opacity-85">
+            <a href={SITE.brandUrl} data-cl-keep target="_blank" rel="noopener noreferrer" className="group inline-flex w-fit items-center gap-1.5 rounded-full bg-[color:var(--fg)] px-4 py-2 text-[13px] font-medium text-[color:var(--bg)] transition-colors hover:bg-white">
               Visit codelove.in <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -138,7 +138,7 @@ export function Footer() {
                           className={here ? "inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[color:var(--fg)]" : "text-[13.5px] text-[color:var(--muted)] transition-colors hover:text-[color:var(--fg)]"}
                         >
                           {s.name}
-                          {here && <span className="rounded-full bg-[color:var(--fg)] px-1.5 py-px text-[10px] font-semibold text-white">Here</span>}
+                          {here && <span className="rounded-full bg-[color:var(--accent)] px-1.5 py-px text-[10px] font-semibold text-[#07070b]">Here</span>}
                         </a>
                       </li>
                     );

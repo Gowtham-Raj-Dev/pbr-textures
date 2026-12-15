@@ -33,38 +33,32 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const items = getMaterialsByCategory(cat.slug);
 
   return (
-    <div className="wrap py-10 sm:py-14">
-      <div className="mx-auto max-w-3xl text-center">
-        <span className="eyebrow">Category · {items.length} Materials</span>
-        <h1 className="mt-4 text-[36px] font-extrabold leading-[1.06] text-[color:var(--fg)] sm:text-[50px]">{cat.name}</h1>
-        <p className="mx-auto mt-3 max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)]">{cat.description}</p>
+    <div className="wrap pb-6 pt-10 sm:pt-14">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-[12.5px] text-[color:var(--subtle)]">
+        <a href={asset("/")} className="hover:text-[color:var(--fg)]">Materials</a>
+        <span>/</span>
+        <span className="text-[color:var(--muted)]">{cat.shortName}</span>
+      </nav>
+      <div className="max-w-3xl space-y-3">
+        <p className="eyebrow">Category · {items.length} materials</p>
+        <h1 className="text-[36px] font-semibold leading-[1.06] text-[color:var(--fg)] sm:text-[52px]">{cat.name}</h1>
+        <p className="max-w-2xl text-[16px] leading-relaxed text-[color:var(--muted)]">{cat.description}</p>
       </div>
 
-      <div className="mt-7 flex flex-wrap justify-center gap-2">
-        <a
-          href={asset("/")}
-          className="rounded-full border border-[color:var(--border)] bg-[color:var(--card-alt)] px-4 py-2 text-[13px] font-semibold text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
-        >
+      <nav aria-label="Material categories" className="no-scrollbar -mx-4 mt-8 flex flex-nowrap gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <a href={asset("/")} className="pill">
           All Categories
         </a>
         {CATEGORIES.map((c) => (
-          <a
-            key={c.slug}
-            href={asset(`/category/${c.slug}/`)}
-            className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
-              c.slug === cat.slug
-                ? "border-[color:var(--fg)] bg-[color:var(--fg)] text-white"
-                : "border-[color:var(--border)] bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:border-[color:var(--fg)] hover:text-[color:var(--fg)]"
-            }`}
-          >
+          <a key={c.slug} href={asset(`/category/${c.slug}/`)} aria-current={c.slug === cat.slug ? "page" : undefined} className="pill">
             {c.shortName}
           </a>
         ))}
-      </div>
+      </nav>
 
       <AdSlot slot={ADSENSE_SLOTS.topBanner} format="horizontal" />
 
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {items.map((m) => (
           <MaterialCard key={m.slug} material={m} />
         ))}

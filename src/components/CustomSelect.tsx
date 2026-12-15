@@ -68,7 +68,7 @@ export function CustomSelect({
   const triggerSize =
     size === "sm"
       ? "h-9 px-3.5 text-[12px]"
-      : "h-[44px] sm:h-[46px] px-4 text-[13px] sm:text-[13.5px]";
+      : "h-11 px-4 text-[13.5px]";
 
   return (
     <div ref={rootRef} className={`relative ${className}`}>
@@ -79,10 +79,10 @@ export function CustomSelect({
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex w-full items-center justify-between gap-2.5 rounded-full border bg-white font-semibold text-[color:var(--fg)] transition-all ${triggerSize} ${
+        className={`inline-flex w-full items-center justify-between gap-2.5 rounded-full border bg-white/[0.03] font-medium text-[color:var(--fg)] transition-all ${triggerSize} ${
           open
-            ? "border-[color:var(--fg)] ring-2 ring-black/10"
-            : "border-[color:var(--border-strong)] hover:border-[color:var(--fg)]"
+            ? "border-[color:var(--accent-line)] ring-2 ring-[color:var(--accent)]/15"
+            : "border-[color:var(--border-strong)] hover:border-white/25"
         }`}
       >
         <span className="truncate">
@@ -100,7 +100,7 @@ export function CustomSelect({
         <div
           id={listId}
           role="listbox"
-          className={`absolute left-0 z-50 max-h-72 min-w-[210px] w-full overflow-y-auto rounded-[20px] border border-[color:var(--border)] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.22)] ${
+          className={`absolute left-0 z-50 max-h-72 min-w-[210px] w-full overflow-y-auto rounded-2xl border border-[color:var(--border)] bg-[color:var(--elevated)] p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] ${
             placement === "top" ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >
@@ -125,8 +125,8 @@ export function CustomSelect({
                     }}
                     className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-colors ${
                       isSelected
-                        ? "bg-[color:var(--fg)] font-semibold text-white"
-                        : "text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                        ? "bg-[color:var(--accent-soft)] font-medium text-[#a7f3d0]"
+                        : "text-[color:var(--fg)] hover:bg-white/[0.05]"
                     }`}
                   >
                     <span className="truncate">{opt.label}</span>

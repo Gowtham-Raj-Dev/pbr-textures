@@ -36,10 +36,10 @@ const SHAPES: { id: PreviewShape; label: string }[] = [
 ];
 
 const LIGHTS: { id: LightingPreset; label: string; bg: string; keyColor: number; keyInt: number; fillColor: number; isDark?: boolean }[] = [
-  { id: "studio", label: "Light", bg: "#f4f4f5", keyColor: 0xffffff, keyInt: 2.2, fillColor: 0xe4e4e7 },
-  { id: "sunset", label: "Warm", bg: "#faf6f0", keyColor: 0xffd7b0, keyInt: 2.4, fillColor: 0xe4e4e7 },
-  { id: "cool", label: "Cool", bg: "#f0f4f8", keyColor: 0xe4f0ff, keyInt: 2.3, fillColor: 0xd4d4d8 },
-  { id: "dramatic", label: "Dark", bg: "#111113", keyColor: 0xffffff, keyInt: 2.9, fillColor: 0xa1a1aa, isDark: true },
+  { id: "studio", label: "Soft", bg: "#101016", keyColor: 0xffffff, keyInt: 2.2, fillColor: 0xe4e4e7 },
+  { id: "sunset", label: "Warm", bg: "#15110d", keyColor: 0xffd7b0, keyInt: 2.4, fillColor: 0xe4e4e7 },
+  { id: "cool", label: "Cool", bg: "#0d1218", keyColor: 0xe4f0ff, keyInt: 2.3, fillColor: 0xd4d4d8 },
+  { id: "dramatic", label: "Dark", bg: "#060608", keyColor: 0xffffff, keyInt: 2.9, fillColor: 0xa1a1aa, isDark: true },
 ];
 
 const MAP_TABS: { id: "3d" | MapType; label: string }[] = [
@@ -204,7 +204,7 @@ export function MaterialViewport3D({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#f4f4f5");
+    scene.background = new THREE.Color("#101016");
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -496,9 +496,9 @@ export function MaterialViewport3D({
   const lightOptions: SelectOption[] = LIGHTS.map((l) => ({ value: l.id, label: `${l.label} Studio` }));
 
   return (
-    <div className="rounded-[22px] border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
+    <div className="rounded-2xl border border-[color:var(--border)] bg-[color:var(--bg-alt)]">
       {/* Top inspector bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[22px] border-b border-[color:var(--border)] bg-white px-3 py-2.5 text-xs text-[color:var(--fg)] sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-2xl border-b border-[color:var(--border)] bg-[color:var(--card)] px-3 py-2.5 text-xs text-[color:var(--fg)] sm:px-4">
         <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Viewport mode">
           {visibleTabs.map((tab) => {
             const active = viewMode === tab.id;
@@ -510,10 +510,10 @@ export function MaterialViewport3D({
                 aria-selected={active}
                 onClick={() => setViewMode(tab.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] transition-colors ${
-                  active ? "bg-[color:var(--fg)] font-semibold text-white" : "text-[color:var(--muted)] hover:bg-[color:var(--card-alt)] hover:text-[color:var(--fg)]"
+                  active ? "bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]" : "text-[color:var(--muted)] hover:bg-[color:var(--card-alt)] hover:text-[color:var(--fg)]"
                 }`}
               >
-                {tab.id === "3d" ? <Eye className="h-3 w-3" /> : <Layers className="h-3 w-3 opacity-70" />}
+                {tab.id === "3d" ? <Eye className="h-3 w-3" /> : compact ? null : <Layers className="h-3 w-3 opacity-70" />}
                 {tab.label}
               </button>
             );
@@ -526,7 +526,7 @@ export function MaterialViewport3D({
               <button
                 type="button"
                 onClick={() => modelInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--fg)] px-3.5 py-1 font-mono text-[11px] font-semibold text-white hover:bg-[color:var(--accent-hover)]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--accent-line)] bg-[color:var(--accent-soft)] px-3 py-1 font-mono text-[11px] text-[#a7f3d0] hover:border-[color:var(--accent)]"
               >
                 <Upload className="h-3 w-3" />
                 {customModelName ? "Swap .GLB" : "Upload .GLB/.OBJ"}
@@ -534,7 +534,7 @@ export function MaterialViewport3D({
               <button
                 type="button"
                 onClick={handleExportGlb}
-                className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+                className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-[color:var(--card)] px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
                 title="Export active 3D mesh with PBR textures as .GLB"
               >
                 <Download className="h-3 w-3" /> .GLB
@@ -554,19 +554,19 @@ export function MaterialViewport3D({
           <button
             type="button"
             onClick={() => setAutoRotate((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+            className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-[color:var(--card)] px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
             title={autoRotate ? "Pause rotation" : "Resume rotation"}
           >
             {autoRotate ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
-            {autoRotate ? "Spin" : "Paused"}
+            <span className={compact ? "sr-only" : ""}>{autoRotate ? "Spin" : "Paused"}</span>
           </button>
           <button
             type="button"
             onClick={resetCamera}
-            className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
+            className="inline-flex items-center gap-1 rounded-full border border-[color:var(--border-strong)] bg-[color:var(--card)] px-3 py-1 font-mono text-[11px] text-[color:var(--fg)] hover:bg-[color:var(--card-alt)]"
             title="Reset 3D camera"
           >
-            <RotateCcw className="h-3 w-3" /> Reset
+            <RotateCcw className="h-3 w-3" /> <span className={compact ? "sr-only" : ""}>Reset</span>
           </button>
         </div>
       </div>
@@ -587,15 +587,15 @@ export function MaterialViewport3D({
               ref={mapPreviewRef}
               className="max-h-full max-w-full rounded-2xl border border-[color:var(--border)] object-contain shadow-md"
             />
-            <span className="absolute bottom-3 left-3 rounded-full border border-[color:var(--border)] bg-white/95 px-3 py-1 font-mono text-[11px] text-[color:var(--fg)]">
+            <span className="absolute bottom-3 left-3 rounded-full border border-[color:var(--border)] bg-[color:var(--bg)]/80 px-3 py-1 font-mono text-[11px] text-[color:var(--fg)]">
               {viewMode.toUpperCase()} MAP · {pbr.size}×{pbr.size}px · SEAMLESS
             </span>
           </div>
         )}
 
         {viewMode === "3d" && (
-          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-[color:var(--border)] bg-white/90 px-3 py-1 font-mono text-[10.5px] text-[color:var(--muted)]">
-            {customModelName ? `Model: ${customModelName} · Drag to orbit` : `Drag to orbit · Scroll to zoom · ${SHAPES.length} meshes & ${SAMPLE_GLB_MODELS.length} .GLBs`}
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-[color:var(--border)] bg-[color:var(--bg)]/80 px-3 py-1 font-mono text-[10.5px] text-[color:var(--muted)]">
+            {customModelName ? `Model: ${customModelName} · Drag to orbit` : compact ? "Drag to orbit · Scroll to zoom" : `Drag to orbit · Scroll to zoom · ${SHAPES.length} meshes & ${SAMPLE_GLB_MODELS.length} .GLBs`}
           </span>
         )}
         {modelErr && (
@@ -607,7 +607,7 @@ export function MaterialViewport3D({
 
       {/* Bottom studio controls */}
       {compact ? (
-        <div className="grid items-center gap-3 rounded-b-[22px] border-t border-[color:var(--border)] bg-white px-3 py-3.5 text-xs text-[color:var(--fg)] sm:grid-cols-2 sm:gap-4 sm:px-4 lg:grid-cols-[1.25fr_0.95fr_1fr_1fr]">
+        <div className="grid grid-cols-2 items-center gap-x-3 gap-y-3 rounded-b-2xl border-t border-[color:var(--border)] bg-[color:var(--card)] px-3 py-3.5 text-xs text-[color:var(--fg)] sm:gap-x-4 sm:px-4">
           <CustomSelect
             size="sm"
             placement="top"
@@ -648,7 +648,7 @@ export function MaterialViewport3D({
               step={1}
               value={tiling}
               onChange={(e) => setTiling(Number(e.target.value))}
-              className="mt-1.5 w-full accent-[color:var(--fg)]"
+              className="mt-1.5 w-full accent-[color:var(--accent)]"
             />
           </div>
 
@@ -664,12 +664,12 @@ export function MaterialViewport3D({
               step={0.1}
               value={normalScale}
               onChange={(e) => setNormalScale(Number(e.target.value))}
-              className="mt-1.5 w-full accent-[color:var(--fg)]"
+              className="mt-1.5 w-full accent-[color:var(--accent)]"
             />
           </div>
         </div>
       ) : (
-        <div className="space-y-3 rounded-b-[22px] border-t border-[color:var(--border)] bg-white px-4 py-3.5 text-xs text-[color:var(--fg)]">
+        <div className="space-y-3 rounded-b-2xl border-t border-[color:var(--border)] bg-[color:var(--card)] px-4 py-3.5 text-xs text-[color:var(--fg)]">
           <div>
             <span className="block font-mono text-[10px] uppercase tracking-wider text-[color:var(--subtle)]">
               3D Shape ({SHAPES.length}) {customModelName ? `— Active model: ${customModelName}` : ""}
@@ -682,7 +682,7 @@ export function MaterialViewport3D({
                   onClick={() => clearCustomModelToBuiltin(s.id)}
                   className={`rounded-full px-2.5 py-1 text-[11px] transition-colors ${
                     !customModelName && shape === s.id
-                      ? "bg-[color:var(--fg)] font-semibold text-white"
+                      ? "bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]"
                       : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
                   }`}
                 >
@@ -705,7 +705,7 @@ export function MaterialViewport3D({
                     onClick={() => handleSampleGlb(m.file, m.label)}
                     className={`rounded-full px-2.5 py-1 text-[11px] transition-colors ${
                       customModelName === m.label
-                        ? "bg-[color:var(--fg)] font-semibold text-white"
+                        ? "bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]"
                         : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
                     }`}
                   >
@@ -726,7 +726,7 @@ export function MaterialViewport3D({
                     type="button"
                     onClick={() => setLighting(l.id)}
                     className={`rounded-full px-2.5 py-1 text-[11px] transition-colors ${
-                      lighting === l.id ? "bg-[color:var(--fg)] font-semibold text-white" : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
+                      lighting === l.id ? "bg-[color:var(--fg)] font-semibold text-[color:var(--bg)]" : "bg-[color:var(--card-alt)] text-[color:var(--muted)] hover:text-[color:var(--fg)]"
                     }`}
                   >
                     {l.label}
@@ -747,7 +747,7 @@ export function MaterialViewport3D({
                 step={1}
                 value={tiling}
                 onChange={(e) => setTiling(Number(e.target.value))}
-                className="mt-2 w-full accent-[color:var(--fg)]"
+                className="mt-2 w-full accent-[color:var(--accent)]"
               />
             </div>
 
@@ -763,7 +763,7 @@ export function MaterialViewport3D({
                 step={0.1}
                 value={normalScale}
                 onChange={(e) => setNormalScale(Number(e.target.value))}
-                className="mt-2 w-full accent-[color:var(--fg)]"
+                className="mt-2 w-full accent-[color:var(--accent)]"
               />
             </div>
 
@@ -779,7 +779,7 @@ export function MaterialViewport3D({
                 step={0.05}
                 value={roughMult}
                 onChange={(e) => setRoughMult(Number(e.target.value))}
-                className="mt-2 w-full accent-[color:var(--fg)]"
+                className="mt-2 w-full accent-[color:var(--accent)]"
               />
             </div>
           </div>
