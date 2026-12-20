@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -66,6 +67,9 @@ const WHY = [
   { icon: ShieldCheck, title: "100% CC0 Public Domain", desc: "Zero copyright risks. Safe for commercial games and client work." },
   { icon: Lock, title: "Zero Uploads", desc: "Procedural synthesis and photo conversion run 100% inside your browser." },
 ];
+
+// Self canonical for the home page (every other page sets its own).
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   const total = MATERIALS.length.toLocaleString();
