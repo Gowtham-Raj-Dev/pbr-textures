@@ -11,6 +11,7 @@ export const NETWORK_GROUPS: NetGroup[] = [
       { name: "HDRI Studio", host: "hdri.codelove.in", desc: "Free CC0 3D HDRI skies & lighting" },
       { name: "PBR Textures", host: "pbr-textures.codelove.in", desc: "1,080+ seamless CC0 PBR textures" },
       { name: "3D Models", host: "models.codelove.in", desc: "Free GLB / GLTF 3D models" },
+      { name: "3D Designs", host: "3ddesigns.codelove.in", desc: "Free animated 3D models" },
     ],
   },
   {

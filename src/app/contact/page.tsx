@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ContactPanel from "@/components/ContactPanel";
 import { SimplePage } from "@/components/SimplePage";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -16,10 +17,15 @@ export default function ContactPage() {
       title="Get in touch"
       intro="Have a material request, bug report, or feedback on the 3D viewer or Image-to-PBR studio?"
     >
-      <h2>Email</h2>
-      <p>
-        Reach out directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-      </p>
+      <div style={{ color: "var(--fg)" }}>
+        <ContactPanel
+          site="pbr-textures.codelove.in"
+          email={SITE.email}
+          accent="var(--accent)"
+          accentInk="#07070b"
+          bugHint="Which material or tool? Add your 3D program or browser, and what happened."
+        />
+      </div>
 
       <h2>Maker &amp; Network</h2>
       <p>
