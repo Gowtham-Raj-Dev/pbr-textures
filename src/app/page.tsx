@@ -20,11 +20,17 @@ import { ModelsCodeloveBanner } from "@/components/ModelsCodeloveBanner";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ADSENSE_SLOTS } from "@/lib/adsense";
 import { asset } from "@/lib/asset";
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/seo";
 import { LANDINGS } from "@/lib/landings";
 import { CATEGORIES, MATERIALS } from "@/lib/pbr/catalog";
 import { SAMPLE_GLB_MODELS } from "@/lib/pbr/gltfLoader";
 
 const FAQS = [
+  {
+    q: "Where can I download free PBR textures without an account?",
+    a: "Here. PBR Textures by CodeLove has 1,080+ seamless PBR materials in 12 categories. Each one downloads as a ZIP with six maps in 512 px, 1K or 2K, under CC0 and without an account.",
+  },
   {
     q: "Are all PBR textures really free for commercial projects?",
     a: "Yes. Every material on Free PBR Textures is generated under CC0 1.0 Universal (Public Domain). You can use them in commercial games, Blender scenes, architecture renders, YouTube videos, and Three.js apps with zero attribution required.",
@@ -83,6 +89,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={faqJsonLd(FAQS)} />
       {/* Hero */}
       <section className="relative">
         <div className="grid-fade pointer-events-none absolute inset-0 -z-10" />
@@ -100,13 +107,13 @@ export default function HomePage() {
               <ArrowRight className="h-3.5 w-3.5 shrink-0" />
             </a>
             <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.75rem]">
-              Seamless 3D PBR textures <span className="text-gradient">&amp; model studio.</span>
+              Free PBR textures <span className="text-gradient">for every 3D surface.</span>
             </h1>
           </div>
 
           <div className="min-w-0 space-y-6 lg:pb-2">
             <p className="text-[16px] leading-relaxed text-[color:var(--muted)] sm:text-[17px]">
-              Preview {total}+ tileable materials, convert any photo into PBR maps, or texture your own{" "}
+              {total} seamless PBR materials, free under CC0. Preview them in 3D, convert any photo into PBR maps, or texture your own{" "}
               <strong className="font-medium text-[color:var(--fg)]">.GLB / .OBJ</strong> 3D models right in your browser.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -324,7 +331,7 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="wrap section">
-        <SectionHeader eyebrow="Frequently asked" title="PBR Texture Questions" />
+        <SectionHeader eyebrow="Frequently asked" title="Questions about free PBR textures" />
         <div className="divide-y divide-[color:var(--border)] rounded-2xl border border-[color:var(--border)] bg-[color:var(--card)]/60">
           {FAQS.map((f, i) => (
             <details key={f.q} className="group px-5 py-4 sm:px-6" open={i === 0}>

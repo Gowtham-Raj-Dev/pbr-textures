@@ -141,7 +141,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-[13px] text-[color:var(--muted)] sm:flex-row">
-          <p>© 2026 {SITE.brand} · Released under CC0 1.0 Public Domain.</p>
+          <p>© 2027 {SITE.brand} · Released under CC0 1.0 Public Domain.</p>
           <div className="flex items-center gap-5 font-mono text-[11.5px]">
             <a href={asset("/sitemap.xml")} className="hover:text-[color:var(--fg)]">Sitemap</a>
             <a href={asset("/privacy/")} className="hover:text-[color:var(--fg)]">Privacy</a>

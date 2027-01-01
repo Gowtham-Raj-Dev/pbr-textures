@@ -95,6 +95,14 @@ export function materialJsonLd(material: MaterialSpec) {
   };
 }
 
+export function faqJsonLd(faqs: readonly { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
 export function toolJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
   const url = absoluteUrl(path);
   return {

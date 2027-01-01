@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const material = getMaterialBySlug(slug);
   if (!material) return {};
   return pageMeta({
-    title: `${material.name} — Free Seamless CC0 PBR Texture`,
+    title: `${material.name} PBR Texture – Seamless, Free CC0`,
+    absoluteTitle: true,
     description: `${material.summary} Download free seamless ${material.name} Albedo, Normal, Roughness, Height & AO maps in 512px, 1K and 2K.`,
     path: `/material/${material.slug}/`,
   });

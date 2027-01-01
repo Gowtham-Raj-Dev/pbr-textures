@@ -10,7 +10,7 @@ import { ADSENSE_SLOTS } from "@/lib/adsense";
 import { asset } from "@/lib/asset";
 import { LANDINGS, getLandingBySlug } from "@/lib/landings";
 import { MATERIALS } from "@/lib/pbr/catalog";
-import { pageMeta, toolJsonLd } from "@/lib/seo";
+import { faqJsonLd, pageMeta, toolJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -35,11 +35,15 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
   const spec = getLandingBySlug(landing);
   if (!spec) notFound();
 
-  const featured = MATERIALS.filter((m) => spec.highlightCategories.includes(m.category)).slice(0, 8);
+  const featured = spec.match
+    ? MATERIALS.filter((m) => spec.match!.test(m.slug)).slice(0, 24)
+    : spec.highlightCategories.flatMap((c) => MATERIALS.filter((m) => m.category === c).slice(0, Math.ceil(16 / spec.highlightCategories.length)));
+  const others = LANDINGS.filter((l) => l.slug !== spec.slug);
 
   return (
     <div className="wrap py-10 sm:py-14">
       <JsonLd data={toolJsonLd({ name: spec.title, description: spec.description, path: `/${spec.slug}/` })} />
+      <JsonLd data={faqJsonLd(spec.faqs)} />
 
       <div className="max-w-3xl space-y-3">
         <p className="eyebrow">{spec.eyebrow}</p>
@@ -71,7 +75,7 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-3">
             <p className="eyebrow">Recommended Packs</p>
-            <h2 className="text-[28px] font-semibold text-[color:var(--fg)] sm:text-[34px]">Popular CC0 Materials</h2>
+            <h2 className="text-[28px] font-semibold text-[color:var(--fg)] sm:text-[34px]">{spec.match ? spec.menu : "Free CC0"} materials to download</h2>
           </div>
           <a href={asset("/")} className="btn btn-ghost">
             Browse all {MATERIALS.length.toLocaleString()} <ArrowRight className="h-4 w-4" />
@@ -95,6 +99,17 @@ export default async function LandingPage({ params }: { params: Promise<{ landin
           ))}
         </div>
       </section>
+
+      <nav aria-label="More guides" className="mt-14">
+        <p className="eyebrow">More guides</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {others.map((l) => (
+            <a key={l.slug} href={asset(`/${l.slug}/`)} className="pill">
+              {l.menu}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       <ModelsCodeloveBanner className="mt-12" />
     </div>

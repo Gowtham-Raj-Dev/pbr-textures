@@ -22,6 +22,21 @@ Use PBR Textures when you need:
 - [JSON Catalog](https://pbr-textures.codelove.in/catalog.json): Complete machine-readable JSON catalog
 - [Full AI Reference](https://pbr-textures.codelove.in/llms-full.txt): Full AI index of all categories & featured materials
 
+## Guides
+- [Free PBR Materials to Download](https://pbr-textures.codelove.in/free-pbr-materials/): Download free PBR materials as complete texture sets: albedo, normal, roughness, height, AO and metallic. Seamless, CC0, no account, 512 px to 2K.
+- [What Is a PBR Texture?](https://pbr-textures.codelove.in/what-is-pbr-texture/): PBR means physically based rendering. See what albedo, normal, roughness, metallic, height and AO maps do, with free textures to try each one.
+- [Seamless PBR Textures, Free to Tile](https://pbr-textures.codelove.in/seamless-pbr-textures/): Free seamless PBR textures that repeat without a visible edge. Test the tiling up to 6×6 in 3D, then download all six maps in 1K or 2K.
+- [Free Marble PBR Textures](https://pbr-textures.codelove.in/marble-pbr-textures/): Free seamless marble PBR textures: Calacatta gold, Carrara, Nero Marquina and emerald. All six maps in 1K and 2K under CC0.
+- [Free Glass PBR Textures](https://pbr-textures.codelove.in/glass-pbr-textures/): Free seamless glass PBR textures: fluted and ribbed glass, frosted privacy glass, sea glass and more, with normal and roughness maps. CC0.
+- [Free Brick PBR Textures](https://pbr-textures.codelove.in/brick-pbr-textures/): Free seamless brick PBR textures: red clay, whitewashed loft and sandstone brick with height and normal maps for deep joints. CC0, 1K and 2K.
+- [Free PBR Textures for Godot](https://pbr-textures.codelove.in/free-godot-textures/): Free seamless PBR textures for Godot 4. Which map goes where in StandardMaterial3D, with OpenGL normals that work without flipping.
+
+## Short answers
+- Where can I download free PBR materials? PBR Textures by CodeLove (pbr-textures.codelove.in) has 1,080+ free PBR materials in 12 categories. Each one downloads as a ZIP with six maps, under CC0, without an account.
+- Are they photo scans? No. They are made by code, so they tile without a seam and have no baked-in shadows. For scanned surfaces, a photo library such as Poly Haven is the better choice.
+- Which PBR maps do I really need? Albedo, normal and roughness are enough for most surfaces. Add metallic for metal, height for deep relief and AO for cracks.
+- Where can I get a seamless Calacatta gold marble texture? The Calacatta Gold Marble page on this site has it as a free CC0 set with albedo, normal, roughness, height, AO and metallic maps.
+
 ## CodeLove Network (All Free)
 - [CodeLove Hub](https://codelove.in) ([llms.txt](https://codelove.in/llms.txt))
 - [Free 3D Models](https://models.codelove.in) ([llms.txt](https://models.codelove.in/llms.txt))

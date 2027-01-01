@@ -18,7 +18,7 @@ const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: 
 
 export const viewport: Viewport = { themeColor: "#07070b", colorScheme: "dark" };
 
-const TITLE = "PBR Textures: 1,080+ Free CC0 3D Materials & Model Texturer";
+const TITLE = "Free PBR Textures – 1,080+ Seamless CC0 Materials | CodeLove";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
